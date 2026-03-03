@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 import Topbar from '../components/Topbar';
 import Sidebar from '../components/Sidebar';
@@ -6,16 +7,27 @@ import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
 
 const Store = () => {
+    const location = useLocation();
+    const queryParams = new URLSearchParams(location.search);
+    const initialCategory = queryParams.get('category') || "All Gifts";
+
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [selectedCategory, setSelectedCategory] = useState("All Gifts");
+    const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+
+    useEffect(() => {
+        const category = new URLSearchParams(location.search).get('category') || "All Gifts";
+        setSelectedCategory(category);
+    }, [location.search]);
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
                 const { data } = await axios.get('/api/products');
-                setProducts(data?.data || []);
+                // Shuffle the products array so they appear in a random order
+                const shuffledProducts = (data?.data || []).sort(() => 0.5 - Math.random());
+                setProducts(shuffledProducts);
                 setLoading(false);
             } catch (err) {
                 setError(err.response?.data?.message || err.message);

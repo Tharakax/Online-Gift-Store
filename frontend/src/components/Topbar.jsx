@@ -1,50 +1,80 @@
-import { Search, ShoppingBag } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import logo from '../assets/HappyMomentsicon.png';
 
 const Topbar = () => {
+    const [scrollY, setScrollY] = useState(0);
+    const location = useLocation();
+
+    useEffect(() => {
+        const handleScroll = () => setScrollY(window.scrollY);
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    const isHome = location.pathname === '/';
+
     return (
-        <header className="sticky top-0 z-50 glass border-b border-slate-200 bg-white/80 backdrop-blur-md">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-16">
-                    {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2">
-                        <div className="bg-rose-500 text-white p-2 rounded-xl shadow-sm">
-                            <ShoppingBag size={24} />
-                        </div>
-                        <span className="font-bold text-xl tracking-tight text-slate-800">
-                            HappyMoments
-                        </span>
-                    </Link>
+        <nav style={{
+            position: isHome ? "fixed" : "sticky", top: 0, left: 0, right: 0, zIndex: 100,
+            background: scrollY > 40 ? "rgba(250,250,249,0.95)" : "transparent",
+            backdropFilter: scrollY > 40 ? "blur(16px)" : "none",
+            borderBottom: scrollY > 40 ? "1px solid #f5f5f4" : "none",
+            transition: "all 0.4s ease",
+            padding: "0 max(24px, calc(50% - 640px))",
+        }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}>
+                {/* Logo */}
+                <Link to="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: 'none' }}>
+                    <img src={logo} alt="HappyMoments" style={{
+                        width: 44, height: 44, borderRadius: 12, objectFit: 'contain'
+                    }} />
+                    <span style={{ fontSize: 20, fontWeight: 700, color: "#1c1917", letterSpacing: "-0.02em" }}>
+                        HappyMoments
+                    </span>
+                </Link>
 
-                    {/* Navigation */}
-                    <nav className="hidden md:flex items-center gap-6 font-medium text-slate-600">
-                        <Link to="/" className="hover:text-rose-600 transition-colors">Home</Link>
-                        <Link to="/store" className="hover:text-rose-600 transition-colors">Shop</Link>
-                    </nav>
+                {/* Links */}
+                <div style={{ display: "flex", gap: 36, alignItems: "center" }}>
+                    <Link to="/store" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Store</Link>
+                    <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>About</a>
+                    <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Journal</a>
+                </div>
 
-                    {/* Search Bar */}
-                    <div className="flex-1 max-w-sm mx-8 relative hidden lg:block">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <Search className="h-5 w-5 text-slate-400" />
-                        </div>
-                        <input
-                            type="text"
-                            placeholder="Search for gifts..."
-                            className="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-full leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-500 focus:border-rose-500 sm:text-sm transition-all duration-300"
-                        />
-                    </div>
-
-                    {/* Actions placeholder */}
-                    <div className="flex items-center gap-4 text-sm font-medium text-slate-600">
-                        <button className="hidden sm:block hover:text-rose-600 transition-colors">Sign In</button>
-                        <div className="h-8 w-8 bg-slate-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-slate-200 transition-colors relative">
-                            <ShoppingBag size={16} />
-                            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-600 text-[10px] font-bold text-white shadow-sm ring-2 ring-white">0</span>
-                        </div>
-                    </div>
+                {/* Actions */}
+                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                    <button style={{
+                        background: "none", border: "none", cursor: "pointer",
+                        width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center",
+                        transition: "background 0.2s",
+                    }} onMouseOver={e => e.currentTarget.style.background = "#f5f5f4"}
+                        onMouseOut={e => e.currentTarget.style.background = "none"}>
+                        <svg width="20" height="20" fill="none" stroke="#44403c" strokeWidth="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+                        </svg>
+                    </button>
+                    <button style={{
+                        background: "none", border: "none", cursor: "pointer",
+                        width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center",
+                        position: "relative",
+                        transition: "background 0.2s",
+                    }} onMouseOver={e => e.currentTarget.style.background = "#f5f5f4"}
+                        onMouseOut={e => e.currentTarget.style.background = "none"}>
+                        <svg width="20" height="20" fill="none" stroke="#44403c" strokeWidth="2" viewBox="0 0 24 24">
+                            <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" />
+                        </svg>
+                        <span style={{
+                            position: "absolute", top: 6, right: 6,
+                            width: 16, height: 16, borderRadius: "50%",
+                            background: "#e11d48", color: "white",
+                            fontSize: 10, fontWeight: 700, fontFamily: "'DM Sans', sans-serif",
+                            display: "flex", alignItems: "center", justifyContent: "center",
+                        }}>3</span>
+                    </button>
+                    <a style={{ padding: "10px 22px", fontSize: 13, background: "#1c1917", color: "white", borderRadius: 100, fontWeight: 600, cursor: 'pointer' }}>Sign in</a>
                 </div>
             </div>
-        </header>
+        </nav>
     );
 };
 

@@ -2,11 +2,53 @@
 
 @theme {
   --font-sans: 'Inter', 'Outfit', sans-serif;
+
+  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-rose-200 selection:text-rose-900;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-rose-200 selection:text-rose-900 overflow-x-hidden;
   }
 }
 
@@ -18,8 +60,15 @@
   .glass-card {
     @apply bg-white hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-in-out border border-slate-100 rounded-2xl;
   }
-} 
-@layer p{ 
-.hide-scrollbar {-ms-overflow-style:none;scrollbar-width:none;} 
-} 
-.group-focus:.opacity-100 {opacity: 1}
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

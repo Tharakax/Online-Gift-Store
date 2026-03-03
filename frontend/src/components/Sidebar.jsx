@@ -44,8 +44,8 @@ const Sidebar = ({ selectedCategory, onSelectCategory }) => {
                 <div className="space-y-4">
                     <input type="range" className="w-full accent-rose-500" />
                     <div className="flex justify-between text-xs text-slate-500">
-                        <span>$0</span>
-                        <span>$500+</span>
+                        <span>Rs. 0</span>
+                        <span>Rs. 1000000</span>
                     </div>
                 </div>
             </div>
