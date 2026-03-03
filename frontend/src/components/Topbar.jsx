@@ -97,7 +97,9 @@ const Topbar = () => {
                                     border: "1px solid #f5f5f4"
                                 }}>
                                     <div style={{ padding: "8px 12px", borderBottom: "1px solid #f5f5f4", marginBottom: 8 }}>
-                                        <div style={{ fontWeight: 600, color: "#1c1917" }}>{user.name}</div>
+                                        <Link to="/dashboard" onClick={() => setShowDropdown(false)} style={{ textDecoration: 'none' }}>
+                                            <div style={{ fontWeight: 600, color: "#1c1917", cursor: "pointer" }}>{user.name}</div>
+                                        </Link>
                                         <div style={{ fontSize: 12, color: "#78716c" }}>{user.email}</div>
                                     </div>
                                     <button

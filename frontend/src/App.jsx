@@ -8,7 +8,10 @@ import Store from './pages/Store';
 import ProductDetails from './pages/ProductDetails';
 import Login from './pages/Login';
 import Register from './pages/Register';
-
+import UserDashboard from './pages/UserDashboard';
+import UserProfile from './pages/user/UserProfile';
+import UserOrders from './pages/user/UserOrders';
+import UserPayments from './pages/user/UserPayments';
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -27,6 +30,11 @@ function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/dashboard" element={<UserDashboard />}>
+              <Route index element={<UserProfile />} />
+              <Route path="orders" element={<UserOrders />} />
+              <Route path="payments" element={<UserPayments />} />
+            </Route>
             {/* Public Store Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/store" element={<Store />} />

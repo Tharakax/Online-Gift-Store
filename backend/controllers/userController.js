@@ -71,7 +71,44 @@ const loginUser = async (req, res) => {
     }
 };
 
+const addUserAddress = async (req, res) => {
+    try {
+        const userId = req.user._id; // Extracted from authMiddleware
+        const addressData = req.body;
+
+        const newAddress = await userService.addUserAddress(userId, addressData);
+
+        res.status(201).json({
+            success: true,
+            data: newAddress,
+            message: 'Address added successfully'
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+const updatePassword = async (req, res) => {
+    try {
+        const userId = req.user._id;
+        const { currentPassword, newPassword } = req.body;
+
+        await userService.updatePassword(userId, currentPassword, newPassword);
+
+        res.json({
+            success: true,
+            message: 'Password updated successfully'
+        });
+    } catch (error) {
+        // Return 400 for bad password instead of 500
+        const status = error.message === 'Invalid current password' ? 400 : 500;
+        res.status(status).json({ success: false, message: error.message });
+    }
+};
+
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    addUserAddress,
+    updatePassword
 };

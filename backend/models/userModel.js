@@ -4,10 +4,10 @@ const bcrypt = require("bcryptjs");
 const addressSchema = new mongoose.Schema({
     fullName: { type: String },
     phone: { type: String },
-    addressLine1: { type: String },
-    addressLine2: { type: String },
+    street: { type: String },
     city: { type: String },
-    postalCode: { type: String },
+    state: { type: String },
+    zip: { type: String },
     country: { type: String }
 });
 

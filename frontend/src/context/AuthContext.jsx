@@ -41,13 +41,47 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const addAddress = async (addressData) => {
+        try {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+            const { data } = await axios.post("/api/users/address", addressData, config);
+            if (data.success) {
+                // Update user state with the new address
+                const updatedUser = { ...user, addresses: [...(user.addresses || []), data.data] };
+                setUser(updatedUser);
+                localStorage.setItem("userInfo", JSON.stringify(updatedUser));
+                return { success: true, message: data.message };
+            }
+        } catch (error) {
+            return { success: false, message: error.response?.data?.message || "Failed to add address" };
+        }
+    };
+
+    const updatePassword = async (currentPassword, newPassword) => {
+        try {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+            const { data } = await axios.put("/api/users/password", { currentPassword, newPassword }, config);
+            return { success: true, message: data.message };
+        } catch (error) {
+            return { success: false, message: error.response?.data?.message || "Failed to update password" };
+        }
+    };
+
     const logout = () => {
         setUser(null);
         localStorage.removeItem("userInfo");
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+        <AuthContext.Provider value={{ user, login, register, logout, addAddress, updatePassword, loading }}>
             {children}
         </AuthContext.Provider>
     );
