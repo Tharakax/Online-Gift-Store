@@ -1,7 +1,11 @@
 import { Star, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
 const ProductCard = ({ product }) => {
+    const { addToCart } = useContext(CartContext);
+
     return (
         <div className="glass-card group overflow-hidden flex flex-col h-full">
             <Link to={`/product/${product._id}`} className="relative block h-64 overflow-hidden bg-slate-100">
@@ -36,6 +40,7 @@ const ProductCard = ({ product }) => {
                         Rs. {product.price ? product.price.toFixed(2) : '0.00'}
                     </p>
                     <button
+                        onClick={() => addToCart(product)}
                         className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-rose-600 text-white rounded-full p-2 transition-colors duration-300 shadow-md hover:shadow-lg"
                         title="Add to Cart"
                     >

@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowLeft, ShoppingCart, Heart, Star, Share2 } from 'lucide-react';
 import Topbar from '../components/Topbar';
+import { CartContext } from '../context/CartContext';
 
 const ProductDetails = () => {
     const { id } = useParams();
+    const { addToCart } = useContext(CartContext);
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -120,6 +122,7 @@ const ProductDetails = () => {
                             {/* Action Buttons */}
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <button
+                                    onClick={() => addToCart(product)}
                                     disabled={product.stock === 0}
                                     className={`flex-1 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 transition-transform shadow-lg ${product.stock > 0 ? 'bg-slate-900 hover:bg-slate-800 active:scale-95 shadow-slate-900/20' : 'bg-slate-300 cursor-not-allowed'}`}
                                 >

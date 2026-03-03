@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/HappyMomentsicon.png';
 import { AuthContext } from '../context/AuthContext';
+import { CartContext } from '../context/CartContext';
 import { LogOut } from 'lucide-react';
 
 const Topbar = () => {
@@ -9,6 +10,7 @@ const Topbar = () => {
     const [showDropdown, setShowDropdown] = useState(false);
     const location = useLocation();
     const { user, logout } = useContext(AuthContext);
+    const { cart } = useContext(CartContext);
 
     useEffect(() => {
         const handleScroll = () => setScrollY(window.scrollY);
@@ -57,7 +59,7 @@ const Topbar = () => {
                             <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                         </svg>
                     </button>
-                    <button style={{
+                    <Link to="/cart" style={{
                         background: "none", border: "none", cursor: "pointer",
                         width: 40, height: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center",
                         position: "relative",
@@ -67,14 +69,16 @@ const Topbar = () => {
                         <svg width="20" height="20" fill="none" stroke="#44403c" strokeWidth="2" viewBox="0 0 24 24">
                             <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 01-8 0" />
                         </svg>
-                        <span style={{
-                            position: "absolute", top: 6, right: 6,
-                            width: 16, height: 16, borderRadius: "50%",
-                            background: "#e11d48", color: "white",
-                            fontSize: 10, fontWeight: 700, fontFamily: "'DM Sans', sans-serif",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                        }}>3</span>
-                    </button>
+                        {cart.length > 0 && (
+                            <span style={{
+                                position: "absolute", top: 6, right: 6,
+                                width: 16, height: 16, borderRadius: "50%",
+                                background: "#e11d48", color: "white",
+                                fontSize: 10, fontWeight: 700, fontFamily: "'DM Sans', sans-serif",
+                                display: "flex", alignItems: "center", justifyContent: "center",
+                            }}>{cart.length}</span>
+                        )}
+                    </Link>
 
                     {user ? (
                         <div style={{ position: "relative" }}>

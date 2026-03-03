@@ -12,6 +12,7 @@ import UserDashboard from './pages/UserDashboard';
 import UserProfile from './pages/user/UserProfile';
 import UserOrders from './pages/user/UserOrders';
 import UserPayments from './pages/user/UserPayments';
+import Cart from './pages/Cart';
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -39,6 +40,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/store" element={<Store />} />
             <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
 
             {/* Admin Panel Routes */}
             <Route path="/admin" element={<AdminLayout />}>
