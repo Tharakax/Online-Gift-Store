@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
 // Store Pages
 import Store from './pages/Store';
@@ -16,6 +17,7 @@ import AdminUsers from './pages/admin/AdminUsers';
 function App() {
   return (
     <div className="min-h-screen flex flex-col font-sans">
+      <Toaster position="top-right" />
       <main className="flex-grow">
         <Routes>
           {/* Public Store Routes */}
