@@ -1,0 +1,53 @@
+const categories = [
+    "All Gifts",
+    "Birthday",
+    "Anniversary",
+    "Wedding",
+    "Valentine",
+    "Christmas",
+    "New Year",
+    "Graduation",
+    "Baby Shower",
+    "Other"
+];
+
+const Sidebar = () => {
+    return (
+        <aside className="w-64 flex-shrink-0 hidden lg:block">
+            <div className="sticky top-24 glass-card p-6">
+                <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4">
+                    Categories
+                </h3>
+                <ul className="space-y-3">
+                    {categories.map((category) => (
+                        <li key={category}>
+                            <a
+                                href="#"
+                                className={`flex justify-between items-center text-sm ${category === "All Gifts"
+                                        ? "font-semibold text-rose-600"
+                                        : "text-slate-600 hover:text-rose-600 transition-colors"
+                                    }`}
+                            >
+                                {category}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+
+                {/* Price filter placeholder */}
+                <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4 mt-8">
+                    Price Range
+                </h3>
+                <div className="space-y-4">
+                    <input type="range" className="w-full accent-rose-500" />
+                    <div className="flex justify-between text-xs text-slate-500">
+                        <span>$0</span>
+                        <span>$500+</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    );
+};
+
+export default Sidebar;
