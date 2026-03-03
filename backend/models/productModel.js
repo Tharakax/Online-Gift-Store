@@ -18,7 +18,7 @@ const productSchema = new mongoose.Schema(
             required: true
         },
 
-        category: {
+        category: [{
             type: String,
             required: true,
             enum: [
@@ -29,10 +29,13 @@ const productSchema = new mongoose.Schema(
                 "Christmas",
                 "New Year",
                 "Graduation",
+                "For Boys",
+                "For Girls",
+                "Unisex",
                 "Baby Shower",
                 "Other"
             ]
-        },
+        }],
 
         images: [
             {

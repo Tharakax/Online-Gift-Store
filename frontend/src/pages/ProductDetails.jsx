@@ -72,9 +72,13 @@ const ProductDetails = () => {
 
                         {/* Image Gallery Section */}
                         <div className="bg-slate-100 aspect-square md:aspect-auto flex items-center justify-center p-8 relative">
-                            <span className="absolute top-6 left-6 bg-white/80 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-slate-800 uppercase tracking-widest shadow-sm">
-                                {product.category}
-                            </span>
+                            <div className="absolute top-6 left-6 flex flex-col gap-2 z-10">
+                                {(Array.isArray(product.category) ? product.category : [product.category]).map((cat, idx) => (
+                                    <span key={idx} className="bg-white/80 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-slate-800 uppercase tracking-widest shadow-sm">
+                                        {cat}
+                                    </span>
+                                ))}
+                            </div>
                             <img
                                 src={productImage}
                                 alt={product.name}

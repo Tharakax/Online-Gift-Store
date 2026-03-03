@@ -23,9 +23,9 @@ const AdminProducts = () => {
         name: '',
         description: '',
         price: '',
-        category: 'Birthday',
+        category: ['Birthday'], // Array now
         stock: '',
-        images: [] // Storing uploaded URLs
+        images: []
     };
     const [formData, setFormData] = useState(initialFormState);
 
@@ -47,11 +47,25 @@ const AdminProducts = () => {
 
     // Handle Input Changes
     const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        const { name, value, type, checked } = e.target;
+
+        if (type === 'checkbox' && name === 'category') {
+            setFormData(prev => {
+                if (checked) {
+                    return { ...prev, category: [...prev.category, value] };
+                } else {
+                    // Prevent deselecting if it's the last category (optional strictness)
+                    const updatedCategories = prev.category.filter(c => c !== value);
+                    if (updatedCategories.length === 0) return prev;
+                    return { ...prev, category: updatedCategories };
+                }
+            });
+        } else {
+            setFormData(prev => ({
+                ...prev,
+                [name]: value
+            }));
+        }
     };
 
     // Handle Image Upload to Supabase
@@ -160,7 +174,8 @@ const AdminProducts = () => {
             name: product.name,
             description: product.description,
             price: product.price,
-            category: product.category,
+            // Ensure category is always an array to prevent crashes from old data
+            category: Array.isArray(product.category) ? product.category : [product.category],
             stock: product.stock,
             images: product.images || []
         });
@@ -231,9 +246,17 @@ const AdminProducts = () => {
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800">
-                                                {product.category}
-                                            </span>
+                                            <div className="flex flex-wrap gap-1">
+                                                {Array.isArray(product.category) ? product.category.map((cat, idx) => (
+                                                    <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800 shrink-0">
+                                                        {cat}
+                                                    </span>
+                                                )) : (
+                                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800 shrink-0">
+                                                        {product.category}
+                                                    </span>
+                                                )}
+                                            </div>
                                         </td>
                                         <td className="px-6 py-4 font-medium text-slate-800">${product.price.toFixed(2)}</td>
                                         <td className="px-6 py-4">
@@ -317,24 +340,33 @@ const AdminProducts = () => {
                                     />
                                 </div>
 
-                                {/* Category Dropdown */}
+                                {/* Category Checkboxes */}
                                 <div className="col-span-1 md:col-span-2">
-                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Category <span className="text-red-500">*</span></label>
-                                    <select
-                                        name="category" required
-                                        value={formData.category} onChange={handleInputChange}
-                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none transition-all bg-white font-medium cursor-pointer"
-                                    >
-                                        <option value="Birthday">Birthday</option>
-                                        <option value="Anniversary">Anniversary</option>
-                                        <option value="Wedding">Wedding</option>
-                                        <option value="Valentine">Valentine</option>
-                                        <option value="Christmas">Christmas</option>
-                                        <option value="New Year">New Year</option>
-                                        <option value="Graduation">Graduation</option>
-                                        <option value="Baby Shower">Baby Shower</option>
-                                        <option value="Other">Other</option>
-                                    </select>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-3">Categories <span className="text-red-500">*</span></label>
+                                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                        {[
+                                            "Birthday", "Anniversary", "Wedding", "Valentine",
+                                            "Christmas", "New Year", "Graduation", "For Boys",
+                                            "For Girls", "Unisex", "Baby Shower", "Other"
+                                        ].map((cat) => (
+                                            <label key={cat} className="flex items-center gap-2 cursor-pointer group">
+                                                <input
+                                                    type="checkbox"
+                                                    name="category"
+                                                    value={cat}
+                                                    checked={formData.category.includes(cat)}
+                                                    onChange={handleInputChange}
+                                                    className="w-4 h-4 text-rose-600 border-slate-300 rounded focus:ring-rose-500 transition-colors cursor-pointer"
+                                                />
+                                                <span className="text-sm font-medium text-slate-700 group-hover:text-rose-600 transition-colors">
+                                                    {cat}
+                                                </span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                    {formData.category.length === 0 && (
+                                        <p className="text-xs text-red-500 mt-2 font-medium">Please select at least one category.</p>
+                                    )}
                                 </div>
 
                                 {/* Description Textarea */}

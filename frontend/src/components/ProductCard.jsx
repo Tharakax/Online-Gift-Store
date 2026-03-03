@@ -10,8 +10,12 @@ const ProductCard = ({ product }) => {
                     alt={product.name}
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
-                <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-semibold text-slate-700 uppercase tracking-wider shadow-sm">
-                    {product.category}
+                <div className="absolute top-3 right-3 flex flex-col gap-1 items-end">
+                    {(Array.isArray(product.category) ? product.category : [product.category]).map((cat, idx) => (
+                        <div key={idx} className="bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-semibold text-slate-700 uppercase tracking-wider shadow-sm">
+                            {cat}
+                        </div>
+                    ))}
                 </div>
             </Link>
 

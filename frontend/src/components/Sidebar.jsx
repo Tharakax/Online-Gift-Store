@@ -7,11 +7,14 @@ const categories = [
     "Christmas",
     "New Year",
     "Graduation",
+    "For Boys",
+    "For Girls",
+    "Unisex",
     "Baby Shower",
     "Other"
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ selectedCategory, onSelectCategory }) => {
     return (
         <aside className="w-64 flex-shrink-0 hidden lg:block">
             <div className="sticky top-24 glass-card p-6">
@@ -21,15 +24,15 @@ const Sidebar = () => {
                 <ul className="space-y-3">
                     {categories.map((category) => (
                         <li key={category}>
-                            <a
-                                href="#"
-                                className={`flex justify-between items-center text-sm ${category === "All Gifts"
-                                        ? "font-semibold text-rose-600"
-                                        : "text-slate-600 hover:text-rose-600 transition-colors"
+                            <button
+                                onClick={() => onSelectCategory(category)}
+                                className={`flex justify-between items-center text-sm w-full text-left ${selectedCategory === category
+                                    ? "font-semibold text-rose-600"
+                                    : "text-slate-600 hover:text-rose-600 transition-colors"
                                     }`}
                             >
                                 {category}
-                            </a>
+                            </button>
                         </li>
                     ))}
                 </ul>
