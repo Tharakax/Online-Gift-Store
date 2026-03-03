@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/HappyMomentsicon.png';
+import { AuthContext } from '../context/AuthContext';
+import { LogOut } from 'lucide-react';
 
 const Topbar = () => {
     const [scrollY, setScrollY] = useState(0);
+    const [showDropdown, setShowDropdown] = useState(false);
     const location = useLocation();
+    const { user, logout } = useContext(AuthContext);
 
     useEffect(() => {
         const handleScroll = () => setScrollY(window.scrollY);
@@ -71,7 +75,53 @@ const Topbar = () => {
                             display: "flex", alignItems: "center", justifyContent: "center",
                         }}>3</span>
                     </button>
-                    <a style={{ padding: "10px 22px", fontSize: 13, background: "#1c1917", color: "white", borderRadius: 100, fontWeight: 600, cursor: 'pointer' }}>Sign in</a>
+
+                    {user ? (
+                        <div style={{ position: "relative" }}>
+                            <button
+                                onClick={() => setShowDropdown(!showDropdown)}
+                                style={{
+                                    width: 40, height: 40, borderRadius: "50%",
+                                    background: "linear-gradient(135deg, #e11d48, #f59e0b)",
+                                    color: "white", fontWeight: "bold", border: "none", cursor: "pointer",
+                                    display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16
+                                }}
+                            >
+                                {user.name.charAt(0).toUpperCase()}
+                            </button>
+                            {showDropdown && (
+                                <div style={{
+                                    position: "absolute", top: 50, right: 0,
+                                    background: "white", borderRadius: 16, padding: 8,
+                                    boxShadow: "0 10px 40px rgba(0,0,0,0.1)", minWidth: 200,
+                                    border: "1px solid #f5f5f4"
+                                }}>
+                                    <div style={{ padding: "8px 12px", borderBottom: "1px solid #f5f5f4", marginBottom: 8 }}>
+                                        <div style={{ fontWeight: 600, color: "#1c1917" }}>{user.name}</div>
+                                        <div style={{ fontSize: 12, color: "#78716c" }}>{user.email}</div>
+                                    </div>
+                                    <button
+                                        onClick={() => { logout(); setShowDropdown(false); }}
+                                        style={{
+                                            width: "100%", padding: "10px 12px", background: "none", border: "none",
+                                            display: "flex", alignItems: "center", gap: 8, color: "#e11d48",
+                                            fontWeight: 500, cursor: "pointer", borderRadius: 8,
+                                            transition: "background 0.2s"
+                                        }}
+                                        onMouseOver={e => e.currentTarget.style.background = "#fff1f2"}
+                                        onMouseOut={e => e.currentTarget.style.background = "none"}
+                                    >
+                                        <LogOut size={16} /> Sign Out
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <>
+                            <Link to="/login" style={{ padding: "10px 22px", fontSize: 13, color: "#1c1917", fontWeight: 600, textDecoration: 'none' }}>Log in</Link>
+                            <Link to="/register" style={{ padding: "10px 22px", fontSize: 13, background: "#1c1917", color: "white", borderRadius: 100, fontWeight: 600, textDecoration: 'none' }}>Sign up</Link>
+                        </>
+                    )}
                 </div>
             </div>
         </nav>
