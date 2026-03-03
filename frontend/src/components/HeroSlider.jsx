@@ -193,16 +193,8 @@ const HeroSlider = ({ items = [] }) => {
         }
     ];
 
-    // Use provided items or fallback to occasion slides
-    const slides = items.length > 0 ? items.map(item => ({
-        ...item,
-        title: item.message || "Surprise your loved ones",
-        subtitle: "Perfect Gift Awaits",
-        message: item.description || "Find something special for every occasion",
-        badgeIcon: Gift,
-        theme: 'from-rose-600/30 to-amber-600/30',
-        fallbackImage: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200'
-    })) : occasionSlides;
+    // Use curated occasion slides
+    const slides = occasionSlides;
 
     useEffect(() => {
         if (!slides.length) return;
@@ -341,8 +333,8 @@ const HeroSlider = ({ items = [] }) => {
                     >
                         <div
                             className={`transition-all duration-500 rounded-full ${currentIndex === idx
-                                    ? "w-16 h-2 bg-gradient-to-r from-rose-400 to-amber-400 shadow-lg"
-                                    : "w-2 h-2 bg-white/50 hover:bg-white/80"
+                                ? "w-16 h-2 bg-gradient-to-r from-rose-400 to-amber-400 shadow-lg"
+                                : "w-2 h-2 bg-white/50 hover:bg-white/80"
                                 }`}
                         />
                         {currentIndex === idx && (
