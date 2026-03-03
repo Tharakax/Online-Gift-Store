@@ -1,21 +1,57 @@
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import axios from 'axios';
 import { ArrowLeft, ShoppingCart, Heart, Star, Share2 } from 'lucide-react';
 import Topbar from '../components/Topbar';
 
 const ProductDetails = () => {
     const { id } = useParams();
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-    // Dummy product to visualize the layout for now
-    const product = {
-        _id: id,
-        name: 'Placeholder Product Name for ID: ' + id,
-        description: 'This is an incredibly detailed description of the product. It boasts premium quality materials, exquisite craftsmanship, and makes for the perfect gift to give anyone on a special occasion. Hand-picked by our curators just for you.',
-        price: 99.99,
-        category: 'Birthday',
-        rating: 4.8,
-        stock: 25,
-        images: ['https://placehold.co/1000x1000/fecdd3/881337?text=Product+Image']
-    };
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const { data } = await axios.get(`/api/products/${id}`);
+                setProduct(data.data);
+                setLoading(false);
+            } catch (err) {
+                setError(err.response?.data?.message || err.message);
+                setLoading(false);
+            }
+        };
+
+        fetchProduct();
+    }, [id]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-slate-50 flex flex-col">
+                <Topbar />
+                <div className="flex-1 flex justify-center items-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-600"></div>
+                </div>
+            </div>
+        );
+    }
+
+    if (error || !product) {
+        return (
+            <div className="min-h-screen bg-slate-50 flex flex-col">
+                <Topbar />
+                <div className="flex-1 flex flex-col justify-center items-center">
+                    <h2 className="text-2xl font-bold text-slate-900 mb-2">Oops! Let's get you back.</h2>
+                    <p className="text-slate-500 mb-6">{error || 'Product not found'}</p>
+                    <Link to="/" className="bg-rose-600 text-white px-6 py-2 rounded-full hover:bg-rose-700 transition">Return to Store</Link>
+                </div>
+            </div>
+        );
+    }
+
+    const productImage = product.images && product.images.length > 0
+        ? product.images[0]
+        : 'https://placehold.co/1000x1000/f8fafc/94a3b8?text=No+Image+Available';
 
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -40,7 +76,7 @@ const ProductDetails = () => {
                                 {product.category}
                             </span>
                             <img
-                                src={product.images[0]}
+                                src={productImage}
                                 alt={product.name}
                                 className="max-w-full max-h-full object-contain mix-blend-multiply drop-shadow-2xl hover:scale-105 transition-transform duration-700"
                             />
@@ -51,10 +87,10 @@ const ProductDetails = () => {
                             <div className="flex items-center gap-2 mb-4">
                                 <div className="flex gap-0.5">
                                     {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating) ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200'}`} />
+                                        <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating || 0) ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200'}`} />
                                     ))}
                                 </div>
-                                <span className="text-sm font-medium text-slate-500 ml-2">{product.rating} Rating</span>
+                                <span className="text-sm font-medium text-slate-500 ml-2">{product.rating || 0} Rating</span>
                             </div>
 
                             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
@@ -79,9 +115,12 @@ const ProductDetails = () => {
 
                             {/* Action Buttons */}
                             <div className="flex flex-col sm:flex-row gap-4">
-                                <button className="flex-1 bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 transition-transform active:scale-95 shadow-lg shadow-slate-900/20">
+                                <button
+                                    disabled={product.stock === 0}
+                                    className={`flex-1 text-white px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3 transition-transform shadow-lg ${product.stock > 0 ? 'bg-slate-900 hover:bg-slate-800 active:scale-95 shadow-slate-900/20' : 'bg-slate-300 cursor-not-allowed'}`}
+                                >
                                     <ShoppingCart size={22} />
-                                    Add to Cart
+                                    {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
                                 </button>
                                 <div className="flex gap-4">
                                     <button className="w-14 h-14 bg-white border-2 border-slate-200 hover:border-rose-300 hover:text-rose-500 rounded-full flex items-center justify-center text-slate-600 transition-all active:scale-95">
