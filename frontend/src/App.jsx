@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 // Store Pages
+import Home from './pages/Home';
 import Store from './pages/Store';
 import ProductDetails from './pages/ProductDetails';
 
@@ -21,7 +22,8 @@ function App() {
       <main className="flex-grow">
         <Routes>
           {/* Public Store Routes */}
-          <Route path="/" element={<Store />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/store" element={<Store />} />
           <Route path="/product/:id" element={<ProductDetails />} />
 
           {/* Admin Panel Routes */}
