@@ -33,7 +33,7 @@ const ProductCard = ({ product }) => {
 
                 <div className="mt-auto flex items-center justify-between pt-4 border-t border-slate-100">
                     <p className="text-xl font-bold text-slate-900">
-                        ${product.price ? product.price.toFixed(2) : '0.00'}
+                        Rs. {product.price ? product.price.toFixed(2) : '0.00'}
                     </p>
                     <button
                         className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-rose-600 text-white rounded-full p-2 transition-colors duration-300 shadow-md hover:shadow-lg"

@@ -102,7 +102,7 @@ const ProductDetails = () => {
                             </h1>
 
                             <div className="text-4xl font-black text-rose-600 mb-8">
-                                ${product.price.toFixed(2)}
+                                Rs. {product.price.toFixed(2)}
                             </div>
 
                             <p className="text-lg text-slate-600 leading-relaxed mb-10">

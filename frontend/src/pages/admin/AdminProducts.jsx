@@ -258,7 +258,7 @@ const AdminProducts = () => {
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 font-medium text-slate-800">${product.price.toFixed(2)}</td>
+                                        <td className="px-6 py-4 font-medium text-slate-800">Rs.{product.price.toFixed(2)}</td>
                                         <td className="px-6 py-4">
                                             <span className={`font-medium ${product.stock <= 5 ? 'text-red-600' : 'text-emerald-600'}`}>
                                                 {product.stock}
@@ -322,7 +322,7 @@ const AdminProducts = () => {
 
                                 {/* Price */}
                                 <div>
-                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Price ($) <span className="text-red-500">*</span></label>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-2">Price (Rs.) <span className="text-red-500">*</span></label>
                                     <input
                                         type="number" required min="0" step="0.01" name="price"
                                         value={formData.price} onChange={handleInputChange}
