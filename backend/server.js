@@ -19,10 +19,12 @@ app.use(express.json());
 const productRoutes = require('./routes/productRoutes');
 const userRoutes = require('./routes/userRoutes');
 const paymentMethodRoutes = require('./routes/paymentMethodRoutes');
+const occasionRoutes = require('./routes/occasionRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/payment-methods', paymentMethodRoutes);
+app.use('/api/occasions', occasionRoutes);
 
 app.get('/', (req, res) => {
     res.send('API is running...');

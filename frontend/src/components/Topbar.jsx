@@ -43,7 +43,7 @@ const Topbar = () => {
                 {/* Links */}
                 <div style={{ display: "flex", gap: 36, alignItems: "center" }}>
                     <Link to="/store" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Store</Link>
-                    <Link to="/store" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Occasions</Link>
+                    <Link to="/occasions" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Occasions</Link>
 
                     <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>About</a>
                     <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Journal</a>

@@ -13,6 +13,7 @@ import UserProfile from './pages/user/UserProfile';
 import UserOrders from './pages/user/UserOrders';
 import UserPayments from './pages/user/UserPayments';
 import Cart from './pages/Cart';
+import OccasionBuilder from './pages/OccasionBuilder';
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -21,6 +22,7 @@ import AdminOrders from './pages/admin/AdminOrders';
 import AdminPayments from './pages/admin/AdminPayments';
 import AdminFeedbacks from './pages/admin/AdminFeedbacks';
 import AdminUsers from './pages/admin/AdminUsers';
+import AdminOccasions from './pages/admin/AdminOccasions';
 
 function App() {
   return (
@@ -41,6 +43,7 @@ function App() {
             <Route path="/store" element={<Store />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/occasions" element={<OccasionBuilder />} />
 
             {/* Admin Panel Routes */}
             <Route path="/admin" element={<AdminLayout />}>
@@ -51,6 +54,7 @@ function App() {
               <Route path="payments" element={<AdminPayments />} />
               <Route path="feedbacks" element={<AdminFeedbacks />} />
               <Route path="users" element={<AdminUsers />} />
+              <Route path="occasions" element={<AdminOccasions />} />
             </Route>
           </Routes>
         </main>
