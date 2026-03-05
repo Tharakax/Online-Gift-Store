@@ -136,8 +136,8 @@ const AdminOrders = () => {
                             key={status}
                             onClick={() => setFilterStatus(status)}
                             className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${filterStatus === status
-                                    ? 'bg-rose-600 text-white shadow-lg shadow-rose-200'
-                                    : 'text-slate-500 hover:bg-slate-50'
+                                ? 'bg-rose-600 text-white shadow-lg shadow-rose-200'
+                                : 'text-slate-500 hover:bg-slate-50'
                                 }`}
                         >
                             {status}
@@ -210,7 +210,7 @@ const AdminOrders = () => {
                                             </div>
                                         </td>
                                         <td className="px-8 py-6 text-right">
-                                            <span className="font-black text-slate-900">${order.totalPrice.toFixed(2)}</span>
+                                            <span className="font-black text-slate-900">Rs.{order.totalPrice.toLocaleString()}</span>
                                         </td>
                                         <td className="px-8 py-6">
                                             <div className="flex justify-center">
@@ -243,8 +243,8 @@ const AdminOrders = () => {
                                                                 key={status}
                                                                 onClick={() => updateStatus(order._id, status)}
                                                                 className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${order.status === status
-                                                                        ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
-                                                                        : 'text-slate-600 hover:bg-slate-50 hover:text-rose-600'
+                                                                    ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
+                                                                    : 'text-slate-600 hover:bg-slate-50 hover:text-rose-600'
                                                                     }`}
                                                                 disabled={order.status === status}
                                                             >
@@ -357,15 +357,15 @@ const AdminOrders = () => {
                                             <div className="space-y-2">
                                                 <div className="flex justify-between text-slate-500">
                                                     <span>Tax</span>
-                                                    <span>${selectedOrder.taxPrice.toFixed(2)}</span>
+                                                    <span>Rs.{selectedOrder.taxPrice.toLocaleString()}</span>
                                                 </div>
                                                 <div className="flex justify-between text-slate-500">
                                                     <span>Shipping</span>
-                                                    <span>${selectedOrder.shippingPrice.toFixed(2)}</span>
+                                                    <span>Rs.{selectedOrder.shippingPrice.toLocaleString()}</span>
                                                 </div>
                                                 <div className="flex justify-between font-black text-xl text-slate-900 pt-2 border-t border-slate-200/50 mt-2">
                                                     <span>Total</span>
-                                                    <span className="text-rose-600">${selectedOrder.totalPrice.toFixed(2)}</span>
+                                                    <span className="text-rose-600">Rs.{selectedOrder.totalPrice.toLocaleString()}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -391,7 +391,7 @@ const AdminOrders = () => {
                                             </div>
                                             <div className="text-right">
                                                 <div className="text-xs font-black text-slate-400">QTY: {item.quantity}</div>
-                                                <div className="font-bold text-slate-900 mt-1">${(item.price * item.quantity).toFixed(2)}</div>
+                                                <div className="font-bold text-slate-900 mt-1">Rs.{(item.price * item.quantity).toLocaleString()}</div>
                                             </div>
                                             <ChevronRight className="text-slate-200" size={16} />
                                         </div>
@@ -409,8 +409,8 @@ const AdminOrders = () => {
                                         onClick={() => updateStatus(selectedOrder._id, st)}
                                         disabled={selectedOrder.status === st}
                                         className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100 ${selectedOrder.status === st
-                                                ? 'bg-slate-200 text-slate-500 border border-slate-300'
-                                                : 'bg-white text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white hover:border-rose-600'
+                                            ? 'bg-slate-200 text-slate-500 border border-slate-300'
+                                            : 'bg-white text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white hover:border-rose-600'
                                             }`}
                                     >
                                         Mark as {st}
