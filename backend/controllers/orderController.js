@@ -43,6 +43,24 @@ const addOrderItems = async (req, res) => {
     }
 };
 
+// @desc    Get logged in user orders
+// @route   GET /api/orders/myorders
+// @access  Private
+const getMyOrders = async (req, res) => {
+    try {
+        const orders = await orderService.getUserOrders(req.user._id);
+        res.status(200).json({
+            success: true,
+            count: orders.length,
+            data: orders
+        });
+    } catch (error) {
+        console.error("Fetch User Orders Error: ", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 module.exports = {
-    addOrderItems
+    addOrderItems,
+    getMyOrders
 };
