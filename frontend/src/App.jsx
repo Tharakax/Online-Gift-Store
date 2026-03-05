@@ -15,6 +15,7 @@ import UserPayments from './pages/user/UserPayments';
 import Cart from './pages/Cart';
 import OccasionBuilder from './pages/OccasionBuilder';
 import OrderDetails from './pages/OrderDetails';
+import OrderSuccess from './pages/OrderSuccess';
 // Admin Pages
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -45,6 +46,7 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<OrderDetails />} />
+            <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/occasions" element={<OccasionBuilder />} />
 
             {/* Admin Panel Routes */}

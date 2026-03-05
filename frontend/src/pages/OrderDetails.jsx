@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import axios from 'axios';
@@ -10,9 +10,10 @@ import { CreditCard, Truck, MapPin, Package, CheckCircle2 } from 'lucide-react';
 const OrderDetails = () => {
     const navigate = useNavigate();
     const { cart, getCartTotal, clearCart } = useContext(CartContext);
-    const { user } = useContext(AuthContext);
+    const { user, loading } = useContext(AuthContext);
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const orderPlacedRef = useRef(false);
 
     // Address State
     const [shippingAddress, setShippingAddress] = useState({
@@ -106,12 +107,14 @@ const OrderDetails = () => {
     };
 
     useEffect(() => {
+        if (loading) return; // Wait for auth provider to mount
+
         if (!user) {
             toast.error("Please log in to checkout!");
             navigate('/login');
             return;
         }
-        if (cart.length === 0) {
+        if (cart.length === 0 && !orderPlacedRef.current) {
             navigate('/cart');
             return;
         }
@@ -132,7 +135,7 @@ const OrderDetails = () => {
         };
 
         fetchPaymentMethods();
-    }, [user, navigate, cart.length]);
+    }, [user, loading, navigate, cart.length]);
 
     // Financial calculations mirror logic in Cart.jsx
     const subtotal = getCartTotal();
@@ -178,10 +181,11 @@ const OrderDetails = () => {
             });
 
             if (data.success) {
+                orderPlacedRef.current = true;
                 toast.success('Order Placed Successfully! 🎉');
                 clearCart();
-                // Redirect to a user order history page (or back to home)
-                navigate('/dashboard/orders');
+                // Redirect to receipt page with order data attached
+                navigate('/order-success', { state: { order: data.data } });
             }
         } catch (error) {
             toast.error(error.response?.data?.message || "Failed to place order.");
@@ -189,6 +193,17 @@ const OrderDetails = () => {
             setIsSubmitting(false);
         }
     };
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+                <Topbar />
+                <div className="flex-grow flex items-center justify-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rose-500"></div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
