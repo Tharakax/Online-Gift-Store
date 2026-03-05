@@ -6,9 +6,21 @@ import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal } = useContext(CartContext);
 
+    const subtotal = getCartTotal();
+
+    // Shipping logic: free over $2500, else $350
+    const shipping = subtotal > 2500 ? 0 : 350;
+
+    // Discount logic: 5% off if subtotal over $5000
+    const discount = subtotal > 5000 ? subtotal * 0.05 : 0;
+
+    // Final total calculation
+    const isFreeShipping = subtotal > 2500;
+    const finalTotal = subtotal + shipping - discount;
+
     const handleCheckout = () => {
         // Mock checkout sequence
-        alert("Proceeding to Checkout! Total: $" + getCartTotal().toFixed(2));
+        alert("Proceeding to Checkout! Total: Rs. " + finalTotal.toFixed(2));
     };
 
     if (cart.length === 0) {
@@ -120,22 +132,30 @@ const Cart = () => {
                         <div className="space-y-4 mb-6">
                             <div className="flex justify-between items-center text-slate-300">
                                 <span>Subtotal ({cart.length} items)</span>
-                                <span className="font-medium text-white">${getCartTotal().toFixed(2)}</span>
+                                <span className="font-medium text-white">Rs. {subtotal.toFixed(2)}</span>
                             </div>
+
+                            {discount > 0 && (
+                                <div className="flex justify-between items-center text-emerald-400">
+                                    <span>Discount (5% Off Over Rs. 5000)</span>
+                                    <span className="font-medium">-Rs. {discount.toFixed(2)}</span>
+                                </div>
+                            )}
+
                             <div className="flex justify-between items-center text-slate-300">
                                 <span>Shipping</span>
-                                <span className="font-medium text-white">Calculated at next step</span>
-                            </div>
-                            <div className="flex justify-between items-center text-slate-300">
-                                <span>Tax</span>
-                                <span className="font-medium text-white">$0.00</span>
+                                {isFreeShipping ? (
+                                    <span className="font-medium text-emerald-400">Free</span>
+                                ) : (
+                                    <span className="font-medium text-white">Rs. {shipping.toFixed(2)}</span>
+                                )}
                             </div>
                         </div>
 
                         <div className="border-t border-slate-700 pt-6 mb-8">
                             <div className="flex justify-between items-center">
                                 <span className="text-lg font-bold">Total</span>
-                                <span className="text-2xl font-bold text-rose-400">${getCartTotal().toFixed(2)}</span>
+                                <span className="text-2xl font-bold text-rose-400">Rs. {finalTotal.toFixed(2)}</span>
                             </div>
                         </div>
 

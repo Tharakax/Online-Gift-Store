@@ -15,6 +15,7 @@ const Store = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+    const [maxPrice, setMaxPrice] = useState(1000000);
 
     useEffect(() => {
         const category = new URLSearchParams(location.search).get('category') || "All Gifts";
@@ -39,11 +40,18 @@ const Store = () => {
     }, []);
 
     const filteredProducts = products.filter(product => {
-        if (selectedCategory === "All Gifts") return true;
-        // Check if the product's category array includes the selected category filter
-        return Array.isArray(product.category)
-            ? product.category.includes(selectedCategory)
-            : product.category === selectedCategory;
+        // Price Filter
+        const matchesPrice = product.price <= maxPrice;
+
+        // Category Filter
+        let matchesCategory = true;
+        if (selectedCategory !== "All Gifts") {
+            matchesCategory = Array.isArray(product.category)
+                ? product.category.includes(selectedCategory)
+                : product.category === selectedCategory;
+        }
+
+        return matchesPrice && matchesCategory;
     });
 
     return (
@@ -54,6 +62,8 @@ const Store = () => {
                 <Sidebar
                     selectedCategory={selectedCategory}
                     onSelectCategory={setSelectedCategory}
+                    maxPrice={maxPrice}
+                    setMaxPrice={setMaxPrice}
                 />
 
                 <main className="flex-1 min-w-0">

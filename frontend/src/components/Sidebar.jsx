@@ -14,7 +14,7 @@ const categories = [
     "Other"
 ];
 
-const Sidebar = ({ selectedCategory, onSelectCategory }) => {
+const Sidebar = ({ selectedCategory, onSelectCategory, maxPrice, setMaxPrice }) => {
     return (
         <aside className="w-64 flex-shrink-0 hidden lg:block">
             <div className="sticky top-24 glass-card p-6">
@@ -39,13 +39,21 @@ const Sidebar = ({ selectedCategory, onSelectCategory }) => {
 
                 {/* Price filter placeholder */}
                 <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4 mt-8">
-                    Price Range
+                    Max Price: Rs. {maxPrice}
                 </h3>
                 <div className="space-y-4">
-                    <input type="range" className="w-full accent-rose-500" />
-                    <div className="flex justify-between text-xs text-slate-500">
+                    <input
+                        type="range"
+                        min="0"
+                        max="100000"
+                        step="500"
+                        value={maxPrice}
+                        onChange={(e) => setMaxPrice(Number(e.target.value))}
+                        className="w-full accent-rose-500"
+                    />
+                    <div className="flex justify-between text-xs text-slate-500 mb-8">
                         <span>Rs. 0</span>
-                        <span>Rs. 1000000</span>
+                        <span>Rs. 100,000+</span>
                     </div>
                 </div>
             </div>
