@@ -51,6 +51,9 @@ const orderSchema = new mongoose.Schema({
         required: true,
         default: 0.0
     },
+    transactionId: {
+        type: String,
+    },
     isPaid: {
         type: Boolean,
         required: true,

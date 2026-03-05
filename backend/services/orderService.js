@@ -25,6 +25,7 @@ const createOrder = async (orderData) => {
         shippingPrice,
         discountPrice,
         totalPrice,
+        transactionId: paymentMethodType !== 'Cash on Delivery' ? `TXN${Date.now()}${Math.floor(Math.random() * 1000)}` : null,
         // Defaulting to true for now since we don't have a real payment gateway hooked up
         isPaid: paymentMethodType !== 'Cash on Delivery',
         paidAt: paymentMethodType !== 'Cash on Delivery' ? Date.now() : null
