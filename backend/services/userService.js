@@ -39,10 +39,31 @@ const addUserAddress = async (userId, addressData) => {
     return user.addresses[user.addresses.length - 1];
 };
 
+const getAllUsers = async () => {
+    return await User.find({}).select('-password');
+};
+
+const updateUser = async (id, updateData) => {
+    return await User.findByIdAndUpdate(id, updateData, {
+        new: true,
+        runValidators: true
+    }).select('-password');
+};
+
+const deleteUser = async (id) => {
+    const user = await User.findById(id);
+    if (!user) throw new Error('User not found');
+    await user.deleteOne();
+    return true;
+};
+
 module.exports = {
     createUser,
     updatePassword,
     getUserByEmail,
     getUserById,
-    addUserAddress
+    addUserAddress,
+    getAllUsers,
+    updateUser,
+    deleteUser
 };
