@@ -25,6 +25,7 @@ import AdminPayments from './pages/admin/AdminPayments';
 import AdminFeedbacks from './pages/admin/AdminFeedbacks';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminOccasions from './pages/admin/AdminOccasions';
+import AdminStock from './pages/admin/AdminStock';
 
 function App() {
   return (
@@ -59,6 +60,7 @@ function App() {
               <Route path="feedbacks" element={<AdminFeedbacks />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="occasions" element={<AdminOccasions />} />
+              <Route path="stock" element={<AdminStock />} />
             </Route>
           </Routes>
         </main>

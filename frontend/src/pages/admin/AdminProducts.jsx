@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { PackagePlus, Edit2, Trash2, X, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import mediaUpload from '../../utils/mediaUpload';
+import { AuthContext } from '../../context/AuthContext';
 
 const AdminProducts = () => {
+    const { user: currentUser } = useContext(AuthContext);
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -42,8 +44,10 @@ const AdminProducts = () => {
     };
 
     useEffect(() => {
-        fetchProducts();
-    }, []);
+        if (currentUser) {
+            fetchProducts();
+        }
+    }, [currentUser]);
 
     // Handle Input Changes
     const handleInputChange = (e) => {
@@ -109,11 +113,16 @@ const AdminProducts = () => {
         e.preventDefault();
         setIsSaving(true);
         try {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${currentUser.token}`,
+                },
+            };
             await axios.post('/api/products', {
                 ...formData,
                 price: Number(formData.price),
                 stock: Number(formData.stock)
-            });
+            }, config);
             toast.success('Product created successfully');
             setFormData(initialFormState);
             setIsAddModalOpen(false);
@@ -132,11 +141,16 @@ const AdminProducts = () => {
 
         setIsSaving(true);
         try {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${currentUser.token}`,
+                },
+            };
             await axios.put(`/api/products/${currentProduct._id}`, {
                 ...formData,
                 price: Number(formData.price),
                 stock: Number(formData.stock)
-            });
+            }, config);
             toast.success('Product updated successfully');
             setCurrentProduct(null);
             setFormData(initialFormState);
@@ -155,7 +169,12 @@ const AdminProducts = () => {
 
         setIsSaving(true);
         try {
-            await axios.delete(`/api/products/${currentProduct._id}`);
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${currentUser.token}`,
+                },
+            };
+            await axios.delete(`/api/products/${currentProduct._id}`, config);
             toast.success('Product deleted successfully');
             setCurrentProduct(null);
             setIsDeleteModalOpen(false);

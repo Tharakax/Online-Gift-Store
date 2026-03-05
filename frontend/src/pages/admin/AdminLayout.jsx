@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Package, ShoppingBag, CreditCard, MessageSquare, Users, LogOut, LayoutDashboard, PartyPopper } from 'lucide-react';
+import { Package, ShoppingBag, CreditCard, MessageSquare, Users, LogOut, LayoutDashboard, PartyPopper, Layers } from 'lucide-react';
 
 const AdminLayout = () => {
     const navigate = useNavigate();
@@ -12,6 +12,7 @@ const AdminLayout = () => {
         { name: 'Feedbacks', href: '/admin/feedbacks', icon: MessageSquare },
         { name: 'Users', href: '/admin/users', icon: Users },
         { name: 'Occasions', href: '/admin/occasions', icon: PartyPopper },
+        { name: 'Stock', href: '/admin/stock', icon: Layers },
     ];
 
     return (
