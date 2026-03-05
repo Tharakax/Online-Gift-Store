@@ -31,6 +31,9 @@ const OccasionBuilder = () => {
     // Structure: map of item._id (or name) to boolean
     const [selectedAddons, setSelectedAddons] = useState({});
 
+    const [deliveryDate, setDeliveryDate] = useState("");
+    const [description, setDescription] = useState("");
+
     useEffect(() => {
         const fetchOccasions = async () => {
             try {
@@ -50,6 +53,8 @@ const OccasionBuilder = () => {
     // Reset ticks when changing occasions
     useEffect(() => {
         setSelectedAddons({});
+        setDeliveryDate("");
+        setDescription("");
     }, [selectedOccasion]);
 
     const handleToggleAddon = (itemName) => {
@@ -62,6 +67,11 @@ const OccasionBuilder = () => {
     const handleBuyBundle = () => {
         if (!selectedOccasion) return;
 
+        if (!deliveryDate) {
+            toast.error("Please provide a delivery date for this occasion.");
+            return;
+        }
+
         const itemsKey = getItemsKey(selectedOccasion.occasion);
         const availableItems = selectedOccasion[itemsKey] || [];
 
@@ -73,9 +83,9 @@ const OccasionBuilder = () => {
         const totalPrice = (selectedOccasion.basePrice || 0) + addonsTotal;
 
         // Create a descriptive string for what this is
-        let description = `Base Occasion Bundle`;
+        let bundleCategoryStr = `Base Occasion Bundle`;
         if (chosenItems.length > 0) {
-            description += ` + ${chosenItems.map(i => i.name).join(', ')}`;
+            bundleCategoryStr += ` + ${chosenItems.map(i => i.name).join(', ')}`;
         }
 
         const bundleProduct = {
@@ -83,7 +93,9 @@ const OccasionBuilder = () => {
             name: `${selectedOccasion.occasion} Gift Bundle`,
             price: totalPrice,
             image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=500&auto=format&fit=crop",
-            category: description
+            category: bundleCategoryStr,
+            deliveryDate: deliveryDate,
+            message: description
         };
 
         addToCart(bundleProduct);
@@ -217,8 +229,8 @@ const OccasionBuilder = () => {
                                                             key={index}
                                                             onClick={() => handleToggleAddon(item.name)}
                                                             className={`flex items-center justify-between p-5 rounded-2xl border-2 text-left transition-all ${isSelected
-                                                                    ? 'border-rose-500 bg-rose-50/50 shadow-md shadow-rose-500/10'
-                                                                    : 'border-slate-100 bg-white hover:border-slate-200'
+                                                                ? 'border-rose-500 bg-rose-50/50 shadow-md shadow-rose-500/10'
+                                                                : 'border-slate-100 bg-white hover:border-slate-200'
                                                                 }`}
                                                         >
                                                             <div className="flex items-center gap-4">
@@ -239,6 +251,34 @@ const OccasionBuilder = () => {
                                             </div>
                                         );
                                     })()}
+                                </div>
+
+                                {/* Delivery Details Form */}
+                                <div className="mb-10 bg-slate-50 p-8 rounded-3xl border border-slate-100">
+                                    <h3 className="text-xl font-bold text-slate-800 mb-6">Delivery Details</h3>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label className="block text-sm font-bold text-slate-700 mb-2">Delivery Date *</label>
+                                            <input
+                                                type="date"
+                                                value={deliveryDate}
+                                                onChange={(e) => setDeliveryDate(e.target.value)}
+                                                min={new Date().toISOString().split('T')[0]}
+                                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 bg-white"
+                                                required
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-bold text-slate-700 mb-2">Special Message / Notes</label>
+                                            <textarea
+                                                value={description}
+                                                onChange={(e) => setDescription(e.target.value)}
+                                                placeholder="Add a custom greeting or delivery instructions..."
+                                                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 bg-white resize-none h-32"
+                                            ></textarea>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div className="bg-slate-900 rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">

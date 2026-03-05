@@ -56,6 +56,18 @@ const Cart = () => {
                                         <div>
                                             <h3 className="text-lg font-bold text-slate-900 line-clamp-1">{item.name}</h3>
                                             <p className="text-sm text-slate-500">{item.category}</p>
+
+                                            {item.deliveryDate && (
+                                                <p className="text-sm text-rose-500 mt-1.5 font-semibold bg-rose-50 w-fit px-2 py-0.5 rounded-md">
+                                                    Delivery: {item.deliveryDate}
+                                                </p>
+                                            )}
+                                            {item.message && (
+                                                <p className="text-sm text-slate-600 italic mt-1 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                                                    <span className="font-semibold not-italic text-slate-700 block text-xs uppercase mb-0.5">Special Instructions:</span>
+                                                    {item.message}
+                                                </p>
+                                            )}
                                         </div>
                                         <div className="text-right">
                                             <p className="text-lg font-bold text-rose-500">${(item.price * item.quantity).toFixed(2)}</p>
