@@ -1,0 +1,5 @@
+Cannot find module '../middleware/authMiddleware'
+Require stack:
+- C:\Users\Tharaka\Documents\GitHub\Online-Gift-Store\backend\routes\orderRoutes.js
+- C:\Users\Tharaka\Documents\GitHub\Online-Gift-Store\backend\server.js
+- C:\Users\Tharaka\Documents\GitHub\Online-Gift-Store\backend\[eval]

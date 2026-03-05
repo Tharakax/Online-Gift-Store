@@ -1,10 +1,11 @@
 import { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
 
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal } = useContext(CartContext);
+    const navigate = useNavigate();
 
     const subtotal = getCartTotal();
 
@@ -19,8 +20,7 @@ const Cart = () => {
     const finalTotal = subtotal + shipping - discount;
 
     const handleCheckout = () => {
-        // Mock checkout sequence
-        alert("Proceeding to Checkout! Total: Rs. " + finalTotal.toFixed(2));
+        navigate('/checkout');
     };
 
     if (cart.length === 0) {
