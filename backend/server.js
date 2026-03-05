@@ -18,12 +18,14 @@ const userRoutes = require('./routes/userRoutes');
 const paymentMethodRoutes = require('./routes/paymentMethodRoutes');
 const occasionRoutes = require('./routes/occasionRoutes');
 const orderRoutes = require('./routes/orderRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/payment-methods', paymentMethodRoutes);
 app.use('/api/occasions', occasionRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.get('/', (req, res) => {
     res.send('API is running...');

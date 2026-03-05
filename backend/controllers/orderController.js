@@ -60,7 +60,54 @@ const getMyOrders = async (req, res) => {
     }
 };
 
+// @desc    Get all orders
+// @route   GET /api/orders
+// @access  Private/Admin
+const getOrders = async (req, res) => {
+    try {
+        const orders = await orderService.getAllOrders();
+        res.status(200).json({
+            success: true,
+            data: orders
+        });
+    } catch (error) {
+        console.error("Fetch All Orders Error: ", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Update order status
+// @route   PUT /api/orders/:id/status
+// @access  Private/Admin
+const updateOrderStatus = async (req, res) => {
+    try {
+        const { status } = req.body;
+        const order = await orderService.getOrderById(req.params.id);
+
+        if (!order) {
+            return res.status(404).json({ success: false, message: 'Order not found' });
+        }
+
+        order.status = status;
+        if (status === 'Delivered') {
+            order.isDelivered = true;
+            order.deliveredAt = Date.now();
+        }
+
+        const updatedOrder = await order.save();
+        res.status(200).json({
+            success: true,
+            data: updatedOrder
+        });
+    } catch (error) {
+        console.error("Update Order Status Error: ", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 module.exports = {
     addOrderItems,
-    getMyOrders
+    getMyOrders,
+    getOrders,
+    updateOrderStatus
 };
