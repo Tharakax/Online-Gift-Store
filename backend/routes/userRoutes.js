@@ -7,6 +7,7 @@ router.post('/register', userController.registerUser);
 router.post('/login', userController.loginUser);
 router.post('/address', protect, userController.addUserAddress);
 router.put('/password', protect, userController.updatePassword);
+router.put('/profile', protect, userController.updateUserProfile);
 
 // Admin routes
 router.route('/')

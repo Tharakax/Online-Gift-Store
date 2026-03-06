@@ -1,7 +1,7 @@
 import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
-import { User, Mail, Shield, MapPin, Key, X } from 'lucide-react';
+import { User, Mail, Shield, MapPin, Key, X, Eye, EyeOff, Edit3 } from 'lucide-react';
 
 const sriLankaProvinces = [
     "Western", "Central", "Southern", "Northern", "Eastern",
@@ -9,14 +9,24 @@ const sriLankaProvinces = [
 ];
 
 const UserProfile = () => {
-    const { user, addAddress, updatePassword } = useContext(AuthContext);
+    const { user, addAddress, updatePassword, updateProfile } = useContext(AuthContext);
     const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+    const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
     // Form states
     const [addressDetails, setAddressDetails] = useState({
         street: '', city: '', state: '', zip: '', country: 'Sri Lanka'
     });
+
+    const [profileDetails, setProfileDetails] = useState({
+        name: ''
+    });
+
+    // Password visibility toggles
+    const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     // Load existing address when modal opens
     useEffect(() => {
@@ -32,12 +42,22 @@ const UserProfile = () => {
         }
     }, [isAddressModalOpen, user]);
 
+    // Load existing profile details when modal opens
+    useEffect(() => {
+        if (isProfileModalOpen && user) {
+            setProfileDetails({
+                name: user.name || ''
+            });
+        }
+    }, [isProfileModalOpen, user]);
+
     const [passwordDetails, setPasswordDetails] = useState({
         currentPassword: '', newPassword: '', confirmPassword: ''
     });
 
     const [addressError, setAddressError] = useState('');
     const [passwordError, setPasswordError] = useState('');
+    const [profileError, setProfileError] = useState('');
 
     const handleAddressSubmit = async (e) => {
         e.preventDefault();
@@ -65,6 +85,26 @@ const UserProfile = () => {
             setAddressDetails({ street: '', city: '', state: '', zip: '', country: 'Sri Lanka' });
         } else {
             setAddressError(result.message);
+        }
+    };
+
+    const handleProfileSubmit = async (e) => {
+        e.preventDefault();
+        setProfileError('');
+
+        if (!profileDetails.name.trim()) {
+            setProfileError("Name cannot be empty.");
+            return;
+        }
+
+        const result = await updateProfile(profileDetails);
+
+        if (result.success) {
+            toast.success("Profile updated successfully!");
+            setIsProfileModalOpen(false);
+            setProfileError('');
+        } else {
+            setProfileError(result.message);
         }
     };
 
@@ -96,6 +136,10 @@ const UserProfile = () => {
             setIsPasswordModalOpen(false);
             setPasswordDetails({ currentPassword: '', newPassword: '', confirmPassword: '' });
             setPasswordError('');
+            // Reset visibility
+            setShowCurrentPassword(false);
+            setShowNewPassword(false);
+            setShowConfirmPassword(false);
         } else {
             setPasswordError(result.message);
         }
@@ -110,7 +154,15 @@ const UserProfile = () => {
 
             <div className="space-y-6 max-w-2xl">
                 <div>
-                    <label className="block text-sm font-semibold text-slate-500 mb-1.5 pl-1">Full Name</label>
+                    <label className="block text-sm font-semibold text-slate-500 mb-1.5 pl-1 flex items-center justify-between">
+                        Full Name
+                        <button
+                            onClick={() => setIsProfileModalOpen(true)}
+                            className="text-rose-500 hover:text-rose-600 transition-colors flex items-center gap-1 text-xs"
+                        >
+                            <Edit3 size={12} /> Edit
+                        </button>
+                    </label>
                     <div className="text-slate-900 font-medium px-5 py-4 bg-slate-50 rounded-2xl border border-slate-100/80">
                         {user?.name || 'Not provided'}
                     </div>
@@ -151,6 +203,50 @@ const UserProfile = () => {
                     </button>
                 </div>
             </div>
+
+            {/* Profile Edit Modal */}
+            {isProfileModalOpen && (
+                <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+                        <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+                            <h3 className="text-xl font-bold flex items-center gap-2 text-slate-800">
+                                <User className="text-rose-500" />
+                                Edit Profile
+                            </h3>
+                            <button onClick={() => { setIsProfileModalOpen(false); setProfileError(''); }} className="text-slate-400 hover:text-rose-500 transition-colors bg-slate-50 hover:bg-rose-50 p-2 rounded-xl">
+                                <X size={20} />
+                            </button>
+                        </div>
+                        <form onSubmit={handleProfileSubmit} className="p-6 space-y-4">
+                            {profileError && (
+                                <div className="p-3 bg-red-50 text-red-600 rounded-xl text-sm font-medium border border-red-100 flex items-start gap-2">
+                                    <span className="font-bold text-base leading-none mt-0.5">!</span>
+                                    <span>{profileError}</span>
+                                </div>
+                            )}
+                            <div>
+                                <label className="block text-sm font-semibold text-slate-600 mb-1.5 ml-1">Full Name</label>
+                                <input
+                                    required
+                                    type="text"
+                                    value={profileDetails.name}
+                                    onChange={e => setProfileDetails({ ...profileDetails, name: e.target.value })}
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all placeholder:text-slate-400 font-medium"
+                                    placeholder="Enter your full name"
+                                />
+                            </div>
+                            <div className="pt-4 mt-6 border-t border-slate-100 flex justify-end gap-3">
+                                <button type="button" onClick={() => { setIsProfileModalOpen(false); setProfileError(''); }} className="px-6 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                                    Cancel
+                                </button>
+                                <button type="submit" className="px-6 py-2.5 rounded-xl font-semibold text-white bg-slate-900 hover:bg-rose-500 transition-colors shadow-lg shadow-slate-900/20 hover:shadow-rose-500/20">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
 
             {/* Address Modal */}
             {isAddressModalOpen && (
@@ -241,16 +337,66 @@ const UserProfile = () => {
                             )}
                             <div>
                                 <label className="block text-sm font-semibold text-slate-600 mb-1.5 ml-1">Current Password</label>
-                                <input required type="password" value={passwordDetails.currentPassword} onChange={e => setPasswordDetails({ ...passwordDetails, currentPassword: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all" placeholder="••••••••" />
+                                <div className="relative">
+                                    <input
+                                        required
+                                        type={showCurrentPassword ? "text" : "password"}
+                                        value={passwordDetails.currentPassword}
+                                        onChange={e => setPasswordDetails({ ...passwordDetails, currentPassword: e.target.value })}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all pr-12"
+                                        placeholder="••••••••"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                                    >
+                                        {showCurrentPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                    </button>
+                                </div>
                             </div>
                             <div>
                                 <label className="block text-sm font-semibold text-slate-600 mb-1.5 ml-1">New Password</label>
-                                <input required type="password" value={passwordDetails.newPassword} onChange={e => setPasswordDetails({ ...passwordDetails, newPassword: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all" placeholder="••••••••" minLength={6} />
+                                <div className="relative">
+                                    <input
+                                        required
+                                        type={showNewPassword ? "text" : "password"}
+                                        value={passwordDetails.newPassword}
+                                        onChange={e => setPasswordDetails({ ...passwordDetails, newPassword: e.target.value })}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all pr-12"
+                                        placeholder="••••••••"
+                                        minLength={6}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowNewPassword(!showNewPassword)}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                                    >
+                                        {showNewPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                    </button>
+                                </div>
                                 <p className="text-xs text-slate-500 ml-1 mt-1.5">Must be at least 6 characters long.</p>
                             </div>
                             <div>
                                 <label className="block text-sm font-semibold text-slate-600 mb-1.5 ml-1">Confirm New Password</label>
-                                <input required type="password" value={passwordDetails.confirmPassword} onChange={e => setPasswordDetails({ ...passwordDetails, confirmPassword: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all" placeholder="••••••••" minLength={6} />
+                                <div className="relative">
+                                    <input
+                                        required
+                                        type={showConfirmPassword ? "text" : "password"}
+                                        value={passwordDetails.confirmPassword}
+                                        onChange={e => setPasswordDetails({ ...passwordDetails, confirmPassword: e.target.value })}
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent bg-slate-50 transition-all pr-12"
+                                        placeholder="••••••••"
+                                        minLength={6}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                                    >
+                                        {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                    </button>
+                                </div>
                             </div>
                             <div className="pt-4 mt-6 border-t border-slate-100 flex justify-end gap-3">
                                 <button type="button" onClick={() => { setIsPasswordModalOpen(false); setPasswordError(''); setPasswordDetails({ currentPassword: '', newPassword: '', confirmPassword: '' }); }} className="px-6 py-2.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
@@ -267,5 +413,4 @@ const UserProfile = () => {
         </div>
     );
 };
-
 export default UserProfile;

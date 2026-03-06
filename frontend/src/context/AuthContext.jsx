@@ -75,13 +75,33 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const updateProfile = async (profileData) => {
+        try {
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${user.token}`,
+                },
+            };
+            const { data } = await axios.put("/api/users/profile", profileData, config);
+            if (data.success) {
+                // Keep the token from the current user object
+                const updatedUser = { ...data.data, token: user.token };
+                setUser(updatedUser);
+                localStorage.setItem("userInfo", JSON.stringify(updatedUser));
+                return { success: true, message: data.message };
+            }
+        } catch (error) {
+            return { success: false, message: error.response?.data?.message || "Failed to update profile" };
+        }
+    };
+
     const logout = () => {
         setUser(null);
         localStorage.removeItem("userInfo");
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, register, logout, addAddress, updatePassword, loading }}>
+        <AuthContext.Provider value={{ user, login, register, logout, addAddress, updatePassword, updateProfile, loading }}>
             {children}
         </AuthContext.Provider>
     );

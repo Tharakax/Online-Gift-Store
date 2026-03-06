@@ -127,6 +127,28 @@ const updateUser = async (req, res) => {
     }
 };
 
+const updateUserProfile = async (req, res) => {
+    try {
+        const user = await userService.updateUser(req.user._id, req.body);
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User not found' });
+        }
+        res.json({
+            success: true,
+            data: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                addresses: user.addresses
+            },
+            message: 'Profile updated successfully'
+        });
+    } catch (error) {
+        res.status(400).json({ success: false, message: error.message });
+    }
+};
+
 const deleteUser = async (req, res) => {
     try {
         await userService.deleteUser(req.params.id);
@@ -143,5 +165,6 @@ module.exports = {
     updatePassword,
     getUsers,
     updateUser,
+    updateUserProfile,
     deleteUser
 };
