@@ -613,7 +613,14 @@ export default function HappyMoments() {
                     backgroundPosition: "center",
                     padding: 64, display: "flex", flexDirection: "column", justifyContent: "space-between",
                 }}>
-                    <div>
+                    <div style={{
+                        background: "rgba(28, 25, 23, 0.4)",
+                        backdropFilter: "blur(12px)",
+                        padding: "32px",
+                        borderRadius: "24px",
+                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                        width: "fit-content"
+                    }}>
                         <h3 style={{
                             fontSize: 40, fontWeight: 900, color: "white",
                             lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 16,
@@ -635,7 +642,14 @@ export default function HappyMoments() {
                     backgroundPosition: "center",
                     padding: 64, display: "flex", flexDirection: "column", justifyContent: "space-between",
                 }}>
-                    <div>
+                    <div style={{
+                        background: "rgba(255, 255, 255, 0.4)",
+                        backdropFilter: "blur(12px)",
+                        padding: "32px",
+                        borderRadius: "24px",
+                        border: "1px solid rgba(255, 255, 255, 0.2)",
+                        width: "fit-content"
+                    }}>
                         <h3 style={{
                             fontSize: 40, fontWeight: 900, color: "#1c1917",
                             lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 16,

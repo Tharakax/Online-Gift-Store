@@ -8,7 +8,12 @@ const subItemSchema = new mongoose.Schema({
     category: { type: String },
     // Occasion specific fields
     deliveryDate: { type: String }, // e.g., 'YYYY-MM-DD'
-    message: { type: String }
+    message: { type: String },
+    product: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true,
+        ref: 'Product'
+    }
 }, { _id: false });
 
 const shippingAddressSchema = new mongoose.Schema({

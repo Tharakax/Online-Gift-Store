@@ -163,7 +163,8 @@ const OrderDetails = () => {
                 image: item.image || (item.images ? item.images[0] : ''),
                 category: Array.isArray(item.category) ? item.category.join(', ') : (typeof item.category === 'string' ? item.category : String(item.category || '')),
                 deliveryDate: item.deliveryDate || '',
-                message: item.message || ''
+                message: item.message || '',
+                product: item._id
             }));
 
             const payload = {

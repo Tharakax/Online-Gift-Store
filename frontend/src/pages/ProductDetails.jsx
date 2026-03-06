@@ -96,7 +96,7 @@ const ProductDetails = () => {
                                         <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating || 0) ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200'}`} />
                                     ))}
                                 </div>
-                                <span className="text-sm font-medium text-slate-500 ml-2">{product.rating || 0} Rating</span>
+                                <span className="text-sm font-medium text-slate-500 ml-2">{product.rating ? product.rating.toFixed(1) : 0} ({product.numReviews || 0} Reviews)</span>
                             </div>
 
                             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
@@ -141,6 +141,54 @@ const ProductDetails = () => {
                         </div>
 
                     </div>
+                </div>
+
+                {/* Reviews Section */}
+                <div className="mt-16">
+                    <div className="flex items-center justify-between mb-10">
+                        <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Customer Reviews</h2>
+                        <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-2xl border border-slate-100 shadow-sm">
+                            <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
+                            <span className="font-bold text-slate-900 text-lg">{product.rating ? product.rating.toFixed(1) : '0.0'}</span>
+                            <span className="text-slate-400">/ 5.0</span>
+                        </div>
+                    </div>
+
+                    {product.reviews.length === 0 ? (
+                        <div className="bg-white rounded-3xl p-12 text-center border border-slate-100 shadow-sm">
+                            <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+                                <Star size={32} />
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-800 mb-2">No reviews yet</h3>
+                            <p className="text-slate-500 max-w-sm mx-auto">Be the first to share your thoughts after your order arrives!</p>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {product.reviews.map((review) => (
+                                <div key={review._id} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-10 h-10 bg-rose-50 rounded-full flex items-center justify-center text-rose-500 font-bold text-sm">
+                                                {review.name.charAt(0).toUpperCase()}
+                                            </div>
+                                            <div>
+                                                <h4 className="font-bold text-slate-900">{review.name}</h4>
+                                                <p className="text-xs text-slate-400">{new Date(review.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                            </div>
+                                        </div>
+                                        <div className="flex gap-0.5">
+                                            {[...Array(5)].map((_, i) => (
+                                                <Star key={i} size={14} className={i < review.rating ? 'fill-amber-400 text-amber-400' : 'fill-slate-100 text-slate-100'} />
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <p className="text-slate-600 leading-relaxed italic">
+                                        "{review.comment}"
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
             </main>

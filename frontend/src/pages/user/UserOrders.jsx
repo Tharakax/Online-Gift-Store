@@ -3,9 +3,95 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import { jsPDF } from 'jspdf';
 import * as htmlToImage from 'html-to-image';
-import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircle, Clock, Truck, ChevronRight } from 'lucide-react';
+import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircle, Clock, Truck, ChevronRight, Star } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import logo from '../../assets/HappyMomentsicon.png';
+
+const ReviewModal = ({ item, orderId, onClose, onSuccess, user }) => {
+    const [rating, setRating] = useState(5);
+    const [comment, setComment] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!comment.trim()) {
+            toast.error("Please enter a comment");
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            await axios.post(`/api/products/${item.product}/reviews`, {
+                rating,
+                comment
+            }, {
+                headers: { Authorization: `Bearer ${user.token}` }
+            });
+            toast.success("Review submitted! Thank you.");
+            onSuccess();
+            onClose();
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Failed to submit review");
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+            <div className="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+                <div className="p-8">
+                    <div className="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 className="text-2xl font-bold text-slate-900">Write a Review</h3>
+                            <p className="text-slate-500 mt-1">Found happiness with {item.name}?</p>
+                        </div>
+                        <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-2 hover:bg-slate-100 rounded-full transition-colors">&times;</button>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        <div>
+                            <label className="block text-sm font-bold text-slate-700 mb-3">Rating</label>
+                            <div className="flex gap-2">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                    <button
+                                        key={star}
+                                        type="button"
+                                        onClick={() => setRating(star)}
+                                        className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${rating >= star
+                                            ? 'bg-amber-50 text-amber-500 shadow-sm border border-amber-100'
+                                            : 'bg-slate-50 text-slate-300 border border-slate-100'
+                                            }`}
+                                    >
+                                        <Star size={20} fill={rating >= star ? 'currentColor' : 'none'} />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-bold text-slate-700 mb-3">Your Message</label>
+                            <textarea
+                                value={comment}
+                                onChange={(e) => setComment(e.target.value)}
+                                className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all min-h-[120px]"
+                                placeholder="What did you think of this item? Your feedback helps others find the perfect gift."
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-bold shadow-lg shadow-slate-900/10 transition-all active:scale-[0.98] disabled:opacity-70"
+                        >
+                            {isSubmitting ? 'Submitting...' : 'Post Review'}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 const UserOrders = () => {
     const { user } = useContext(AuthContext);
@@ -13,28 +99,43 @@ const UserOrders = () => {
     const [loading, setLoading] = useState(true);
     const [selectedOrder, setSelectedOrder] = useState(null);
     const [isDownloading, setIsDownloading] = useState(false);
+    const [reviewItem, setReviewItem] = useState(null);
+    const [reviewedProductIds, setReviewedProductIds] = useState([]);
 
     // Using a separate ref exclusively for capturing the receipt content
     const receiptRef = useRef(null);
 
-    useEffect(() => {
-        const fetchOrders = async () => {
-            try {
-                if (!user?.token) return;
-                const { data } = await axios.get('/api/orders/myorders', {
-                    headers: {
-                        Authorization: `Bearer ${user.token}`
-                    }
-                });
-                setOrders(data.data);
-            } catch (error) {
-                console.error("Error fetching orders:", error);
-                toast.error("Failed to load your orders");
-            } finally {
-                setLoading(false);
-            }
-        };
+    const fetchOrders = async () => {
+        try {
+            if (!user?.token) return;
 
+            // Parallel fetch for efficiency
+            const [ordersRes, reviewedRes] = await Promise.all([
+                axios.get('/api/orders/myorders', {
+                    headers: { Authorization: `Bearer ${user.token}` }
+                }),
+                axios.get('/api/products/reviewed/all', {
+                    headers: { Authorization: `Bearer ${user.token}` }
+                })
+            ]);
+
+            setOrders(ordersRes.data.data);
+            setReviewedProductIds(reviewedRes.data.data);
+
+            // Update selectedOrder if it was already showing a specific order
+            if (selectedOrder) {
+                const refreshedOrder = ordersRes.data.data.find(o => o._id === selectedOrder._id);
+                if (refreshedOrder) setSelectedOrder(refreshedOrder);
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+            toast.error("Failed to load your orders");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
         if (user) {
             fetchOrders();
         }
@@ -97,6 +198,15 @@ const UserOrders = () => {
     if (selectedOrder) {
         return (
             <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 h-full flex flex-col relative overflow-hidden">
+                {reviewItem && (
+                    <ReviewModal
+                        item={reviewItem}
+                        orderId={selectedOrder._id}
+                        user={user}
+                        onClose={() => setReviewItem(null)}
+                        onSuccess={fetchOrders}
+                    />
+                )}
                 {/* Header Actions */}
                 <div className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/80 backdrop-blur-md z-10">
                     <button
@@ -172,6 +282,7 @@ const UserOrders = () => {
                                     <thead className="bg-slate-50 border-b border-slate-200">
                                         <tr>
                                             <th className="py-4 px-6 font-bold text-slate-700 text-sm">Item Details</th>
+                                            <th className="py-2 px-6 font-bold text-slate-700 text-sm text-right">Action</th>
                                             <th className="py-4 px-6 font-bold text-slate-700 text-sm w-24 text-center">Qty</th>
                                             <th className="py-4 px-6 font-bold text-slate-700 text-sm text-right">Price</th>
                                             <th className="py-4 px-6 font-bold text-slate-700 text-sm text-right">Total</th>
@@ -192,6 +303,35 @@ const UserOrders = () => {
                                                             {item.category && <p className="text-xs text-slate-500 mt-0.5">{item.category}</p>}
                                                         </div>
                                                     </div>
+                                                </td>
+                                                <td className="py-5 px-6 text-right">
+                                                    {selectedOrder.status === 'Delivered' ? (
+                                                        item.product ? (
+                                                            reviewedProductIds.includes(item.product) ? (
+                                                                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 flex items-center gap-1.5 ml-auto">
+                                                                    <CheckCircle size={12} /> Reviewed
+                                                                </span>
+                                                            ) : (
+                                                                <button
+                                                                    onClick={() => setReviewItem(item)}
+                                                                    className="text-xs font-bold text-rose-500 hover:text-white bg-rose-50 hover:bg-rose-500 px-3 py-1.5 rounded-lg transition-all border border-rose-100 hover:border-rose-500 flex items-center gap-1 ml-auto shadow-sm active:scale-95"
+                                                                >
+                                                                    <Star size={12} fill="currentColor" /> Review Item
+                                                                </button>
+                                                            )
+                                                        ) : (
+                                                            <div className="group relative inline-block">
+                                                                <span className="text-[10px] text-slate-400 font-medium italic cursor-help bg-slate-50 px-2 py-1 rounded border border-dashed border-slate-200">
+                                                                    Legacy Order
+                                                                </span>
+                                                                <div className="absolute bottom-full right-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none">
+                                                                    This order was placed before reviews were enabled.
+                                                                </div>
+                                                            </div>
+                                                        )
+                                                    ) : (
+                                                        <span className="text-xs text-slate-300">—</span>
+                                                    )}
                                                 </td>
                                                 <td className="py-5 px-6 text-slate-700 font-semibold text-center">{item.quantity}</td>
                                                 <td className="py-5 px-6 text-slate-600 text-right font-medium text-sm">Rs. {Number(item.price).toFixed(2)}</td>
@@ -277,6 +417,11 @@ const UserOrders = () => {
                                     <div className="flex items-center gap-3">
                                         <span className="font-mono text-sm font-semibold text-slate-900 bg-slate-100 px-2 py-1 rounded">#{order._id.substring(0, 8)}...</span>
                                         <StatusBadge status={order.status} />
+                                        {order.status === 'Delivered' && (
+                                            <span className="text-[10px] uppercase font-black text-rose-500 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100 flex items-center gap-1.5 animate-pulse shadow-sm">
+                                                <Star size={12} fill="currentColor" /> Review Available — Click to view
+                                            </span>
+                                        )}
                                     </div>
                                     <div className="flex items-center gap-6 text-sm text-slate-500 font-medium pt-1">
                                         <span className="flex items-center gap-1.5"><Calendar size={14} className="text-slate-400" /> {new Date(order.createdAt).toLocaleDateString()}</span>
