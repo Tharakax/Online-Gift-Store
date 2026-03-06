@@ -47,6 +47,9 @@ const Topbar = () => {
 
                     <Link to="/about" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>About</Link>
                     <Link to="/contact" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Contact us</Link>
+                    {user?.role === 'admin' && (
+                        <Link to="/admin" className="nav-link" style={{ textDecoration: 'none', color: '#e11d48', fontWeight: 700, fontSize: 14, background: '#fff1f2', padding: '6px 12px', borderRadius: '8px' }}>Admin Panel</Link>
+                    )}
                 </div>
 
                 {/* Actions */}

@@ -3,7 +3,7 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import { jsPDF } from 'jspdf';
 import * as htmlToImage from 'html-to-image';
-import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircle, Clock, Truck, ChevronRight, Star } from 'lucide-react';
+import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircle, Clock, Truck, ChevronRight, Star, XCircle } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import logo from '../../assets/HappyMomentsicon.png';
 
@@ -171,6 +171,21 @@ const UserOrders = () => {
         }
     };
 
+    const handleCancelOrder = async (orderId) => {
+        if (!window.confirm("Are you sure you want to cancel this order? This action cannot be undone.")) return;
+
+        try {
+            const config = {
+                headers: { Authorization: `Bearer ${user.token}` }
+            };
+            await axios.put(`/api/orders/${orderId}/cancel`, {}, config);
+            toast.success("Order cancelled successfully");
+            fetchOrders();
+        } catch (error) {
+            toast.error(error.response?.data?.message || "Failed to cancel order");
+        }
+    };
+
     const StatusBadge = ({ status }) => {
         switch (status) {
             case 'Pending':
@@ -181,6 +196,8 @@ const UserOrders = () => {
                 return <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 flex items-center gap-1"><Truck size={12} /> Shipped</span>;
             case 'Delivered':
                 return <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 flex items-center gap-1"><CheckCircle size={12} /> Delivered</span>;
+            case 'Cancelled':
+                return <span className="px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 flex items-center gap-1"><XCircle size={12} /> Cancelled</span>;
             default:
                 return <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">{status}</span>;
         }
@@ -215,14 +232,25 @@ const UserOrders = () => {
                     >
                         &larr; Back to Orders
                     </button>
-                    <button
-                        onClick={downloadPDF}
-                        disabled={isDownloading}
-                        className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-medium text-sm transition-colors shadow-sm disabled:opacity-70"
-                    >
-                        <Download size={16} />
-                        {isDownloading ? 'Generating...' : 'Download Receipt'}
-                    </button>
+                    <div className="flex items-center gap-3">
+                        {(selectedOrder.status === 'Pending' || selectedOrder.status === 'Processing') && (
+                            <button
+                                onClick={() => handleCancelOrder(selectedOrder._id)}
+                                className="flex items-center gap-2 px-4 py-2 bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white rounded-lg font-bold text-sm transition-all border border-rose-100 hover:border-rose-500 shadow-sm active:scale-95"
+                            >
+                                <XCircle size={16} />
+                                Cancel Order
+                            </button>
+                        )}
+                        <button
+                            onClick={downloadPDF}
+                            disabled={isDownloading}
+                            className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-medium text-sm transition-colors shadow-sm disabled:opacity-70"
+                        >
+                            <Download size={16} />
+                            {isDownloading ? 'Generating...' : 'Download Receipt'}
+                        </button>
+                    </div>
                 </div>
 
                 {/* Wrapper for scrollable content */}

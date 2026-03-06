@@ -233,25 +233,34 @@ const AdminOrders = () => {
                                                     <Eye size={18} />
                                                 </button>
                                                 <div className="relative group/status flex items-center">
-                                                    <button className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all">
+                                                    <button
+                                                        disabled={order.status === 'Delivered' || order.status === 'Cancelled'}
+                                                        className={`p-2 rounded-xl transition-all ${order.status === 'Delivered' || order.status === 'Cancelled'
+                                                                ? 'text-slate-200 cursor-not-allowed'
+                                                                : 'text-slate-400 hover:text-indigo-600 hover:bg-indigo-50'
+                                                            }`}
+                                                        title={order.status === 'Delivered' || order.status === 'Cancelled' ? `Cannot change status of a ${order.status.toLowerCase()} order` : "Update Status"}
+                                                    >
                                                         <RefreshCw size={18} />
                                                     </button>
-                                                    <div className="absolute right-0 top-full mt-2 hidden group-hover/status:flex flex-col bg-white border border-slate-100 rounded-2xl shadow-xl z-30 min-w-[160px] p-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                                                        <div className="px-3 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 mb-1">Update Status</div>
-                                                        {['Processing', 'Shipped', 'Delivered', 'Cancelled'].map(status => (
-                                                            <button
-                                                                key={status}
-                                                                onClick={() => updateStatus(order._id, status)}
-                                                                className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${order.status === status
-                                                                    ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
-                                                                    : 'text-slate-600 hover:bg-slate-50 hover:text-rose-600'
-                                                                    }`}
-                                                                disabled={order.status === status}
-                                                            >
-                                                                {status}
-                                                            </button>
-                                                        ))}
-                                                    </div>
+                                                    {(order.status !== 'Delivered' && order.status !== 'Cancelled') && (
+                                                        <div className="absolute right-0 top-full mt-2 hidden group-hover/status:flex flex-col bg-white border border-slate-100 rounded-2xl shadow-xl z-30 min-w-[160px] p-2 animate-in fade-in slide-in-from-top-2 duration-200">
+                                                            <div className="px-3 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 mb-1">Update Status</div>
+                                                            {['Processing', 'Shipped', 'Delivered', 'Cancelled'].map(status => (
+                                                                <button
+                                                                    key={status}
+                                                                    onClick={() => updateStatus(order._id, status)}
+                                                                    className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${order.status === status
+                                                                        ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
+                                                                        : 'text-slate-600 hover:bg-slate-50 hover:text-rose-600'
+                                                                        }`}
+                                                                    disabled={order.status === status}
+                                                                >
+                                                                    {status}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </div>
                                         </td>

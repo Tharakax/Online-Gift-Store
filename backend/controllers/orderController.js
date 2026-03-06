@@ -88,6 +88,10 @@ const updateOrderStatus = async (req, res) => {
             return res.status(404).json({ success: false, message: 'Order not found' });
         }
 
+        if (order.status === 'Delivered' || order.status === 'Cancelled') {
+            return res.status(400).json({ success: false, message: `Status of ${order.status} order cannot be changed` });
+        }
+
         order.status = status;
         if (status === 'Delivered') {
             order.isDelivered = true;
@@ -105,9 +109,46 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
+// @desc    Cancel an order
+// @route   PUT /api/orders/:id/cancel
+// @access  Private
+const cancelOrder = async (req, res) => {
+    try {
+        const order = await orderService.getOrderById(req.params.id);
+
+        if (!order) {
+            return res.status(404).json({ success: false, message: 'Order not found' });
+        }
+
+        // Check ownership
+        if (order.user._id.toString() !== req.user._id.toString()) {
+            return res.status(401).json({ success: false, message: 'Not authorized to cancel this order' });
+        }
+
+        if (order.status !== 'Pending' && order.status !== 'Processing') {
+            return res.status(400).json({
+                success: false,
+                message: `Order cannot be cancelled because it is already ${order.status.toLowerCase()}`
+            });
+        }
+
+        order.status = 'Cancelled';
+        const updatedOrder = await order.save();
+
+        res.status(200).json({
+            success: true,
+            data: updatedOrder
+        });
+    } catch (error) {
+        console.error("Cancel Order Error: ", error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 module.exports = {
     addOrderItems,
     getMyOrders,
     getOrders,
-    updateOrderStatus
+    updateOrderStatus,
+    cancelOrder
 };

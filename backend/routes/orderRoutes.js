@@ -7,5 +7,6 @@ router.post('/', protect, orderController.addOrderItems);
 router.get('/', protect, admin, orderController.getOrders);
 router.get('/myorders', protect, orderController.getMyOrders);
 router.put('/:id/status', protect, admin, orderController.updateOrderStatus);
+router.put('/:id/cancel', protect, orderController.cancelOrder);
 
 module.exports = router;

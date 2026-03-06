@@ -1,8 +1,33 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useContext, useEffect } from 'react';
+import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { Package, ShoppingBag, CreditCard, MessageSquare, Users, LogOut, LayoutDashboard, PartyPopper, Layers } from 'lucide-react';
+import { AuthContext } from '../../context/AuthContext';
+import { toast } from 'react-hot-toast';
 
 const AdminLayout = () => {
+    const { user, loading } = useContext(AuthContext);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!loading) {
+            if (!user || user.role !== 'admin') {
+                toast.error('Access Denied: You must be logged in as an admin');
+                navigate('/');
+            }
+        }
+    }, [user, loading, navigate]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-slate-50">
+                <div className="animate-spin rounded-full h-12 w-12 border-4 border-rose-500 border-t-transparent"></div>
+            </div>
+        );
+    }
+
+    if (!user || user.role !== 'admin') {
+        return null;
+    }
 
     const navigation = [
         { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -62,10 +87,19 @@ const AdminLayout = () => {
             <main className="flex-1 flex flex-col overflow-hidden">
                 {/* Simple top header for the admin area */}
                 <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10">
-                    <h2 className="text-lg font-semibold text-slate-800">Admin Dashboard</h2>
                     <div className="flex items-center gap-4">
+                        <h2 className="text-lg font-semibold text-slate-800">Admin Dashboard</h2>
+                    </div>
+                    <div className="flex items-center gap-6">
+                        <Link
+                            to="/"
+                            className="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-rose-500 transition-colors py-2 px-4 rounded-lg hover:bg-rose-50"
+                        >
+                            <LayoutDashboard size={18} />
+                            Visit Store
+                        </Link>
                         <div className="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-700 font-bold">
-                            A
+                            {user.name.charAt(0).toUpperCase()}
                         </div>
                     </div>
                 </header>
