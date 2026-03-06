@@ -26,6 +26,8 @@ import AdminFeedbacks from './pages/admin/AdminFeedbacks';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminOccasions from './pages/admin/AdminOccasions';
 import AdminStock from './pages/admin/AdminStock';
+import AboutUs from './pages/AboutUs';
+import ContactUs from './pages/ContactUs';
 
 function App() {
   return (
@@ -49,6 +51,8 @@ function App() {
             <Route path="/checkout" element={<OrderDetails />} />
             <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/occasions" element={<OccasionBuilder />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<ContactUs />} />
 
             {/* Admin Panel Routes */}
             <Route path="/admin" element={<AdminLayout />}>

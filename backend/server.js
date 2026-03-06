@@ -19,6 +19,7 @@ const paymentMethodRoutes = require('./routes/paymentMethodRoutes');
 const occasionRoutes = require('./routes/occasionRoutes');
 const orderRoutes = require('./routes/orderRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const feedbackRoutes = require('./routes/feedbackRoutes');
 
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
@@ -26,6 +27,7 @@ app.use('/api/payment-methods', paymentMethodRoutes);
 app.use('/api/occasions', occasionRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/feedbacks', feedbackRoutes);
 
 app.get('/', (req, res) => {
     res.send('API is running...');

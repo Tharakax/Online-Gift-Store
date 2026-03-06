@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
-import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
+import { Trash2, Minus, Plus, ShoppingBag, ArrowRight, ArrowLeft } from 'lucide-react';
 
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal } = useContext(CartContext);
@@ -45,7 +45,16 @@ const Cart = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <h1 className="text-3xl font-bold text-slate-900 mb-8 tracking-tight">Shopping Cart</h1>
+            <div className="mb-8">
+                <Link
+                    to="/store"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-full text-sm font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all mb-4 group"
+                >
+                    <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                    Back to Store
+                </Link>
+                <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Shopping Cart</h1>
+            </div>
 
             <div className="flex flex-col lg:flex-row gap-12">
                 {/* Cart Items List */}

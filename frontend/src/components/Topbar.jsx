@@ -45,8 +45,8 @@ const Topbar = () => {
                     <Link to="/store" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Store</Link>
                     <Link to="/occasions" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Occasions</Link>
 
-                    <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>About</a>
-                    <a className="nav-link" style={{ cursor: 'pointer', textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Journal</a>
+                    <Link to="/about" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>About</Link>
+                    <Link to="/contact" className="nav-link" style={{ textDecoration: 'none', color: '#44403c', fontWeight: 500, fontSize: 14 }}>Contact us</Link>
                 </div>
 
                 {/* Actions */}
