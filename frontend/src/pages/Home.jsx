@@ -2,6 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Topbar from "../components/Topbar";
+import heroImg1 from "../assets/images.jpg";
+import heroImg2 from "../assets/pexels-pixabay-326612.jpg";
+import heroImg3 from "../assets/Sweet-Surprise-Gift-Quotes_480x480.webp";
+import promoImg1 from "../assets/images (1).jpg";
+import promoImg2 from "../assets/pexels-jasminecarter-888899.jpg";
+
 
 const heroSlides = [
     {
@@ -10,7 +16,7 @@ const heroSlides = [
         sub: "Curated treasures for every soul you love",
         accent: "#ff6b6b",
         bg: "from-[#fff1f2] to-[#fff7ed]",
-        emoji: "🎁",
+        image: heroImg3,
     },
     {
         headline: "Make Every",
@@ -18,7 +24,7 @@ const heroSlides = [
         sub: "Gifts that whisper 'I thought of you'",
         accent: "#f59e0b",
         bg: "from-[#fffbeb] to-[#fef3c7]",
-        emoji: "💝",
+        image: heroImg2,
     },
     {
         headline: "Crafted with",
@@ -26,7 +32,7 @@ const heroSlides = [
         sub: "Because some feelings deserve to be wrapped",
         accent: "#ec4899",
         bg: "from-[#fdf2f8] to-[#fce7f3]",
-        emoji: "✨",
+        image: heroImg1,
     },
 ];
 
@@ -399,10 +405,12 @@ export default function HappyMoments() {
                             boxShadow: "0 32px 80px rgba(0,0,0,0.12)",
                             display: "flex", flexDirection: "column",
                             alignItems: "center", justifyContent: "center",
-                            gap: 16, position: "relative", zIndex: 2,
+                            position: "relative", zIndex: 2,
                         }}>
-                            <div style={{ fontSize: 96 }}>{current.emoji}</div>
-                            <div style={{ textAlign: "center", padding: "0 32px" }}>
+                            <div style={{ width: "100%", height: "100%", overflow: "hidden", borderRadius: 32 }}>
+                                <img src={current.image} alt={current.highlight} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                            </div>
+                            <div style={{ textAlign: "center", padding: "16px 32px 32px" }}>
                                 <div style={{ fontSize: 22, fontWeight: 700, color: "#1c1917", marginBottom: 6 }}>
                                     Velvet Rose Box
                                 </div>
@@ -600,11 +608,12 @@ export default function HappyMoments() {
                 }}
             >
                 <div style={{
-                    background: "linear-gradient(135deg, #1c1917, #292524)",
+                    backgroundImage: `url("${promoImg2}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                     padding: 64, display: "flex", flexDirection: "column", justifyContent: "space-between",
                 }}>
                     <div>
-                        <div style={{ fontSize: 64, marginBottom: 24 }}>💍</div>
                         <h3 style={{
                             fontSize: 40, fontWeight: 900, color: "white",
                             lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 16,
@@ -621,11 +630,12 @@ export default function HappyMoments() {
                     </Link>
                 </div>
                 <div style={{
-                    background: "linear-gradient(135deg, #fff1f2, #fce7f3)",
+                    backgroundImage: `url("${promoImg1}")`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
                     padding: 64, display: "flex", flexDirection: "column", justifyContent: "space-between",
                 }}>
                     <div>
-                        <div style={{ fontSize: 64, marginBottom: 24 }}>🎂</div>
                         <h3 style={{
                             fontSize: 40, fontWeight: 900, color: "#1c1917",
                             lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 16,
