@@ -10,7 +10,7 @@ const subItemSchema = new mongoose.Schema({
     deliveryDate: { type: String }, // e.g., 'YYYY-MM-DD'
     message: { type: String },
     product: {
-        type: mongoose.Schema.Types.ObjectId,
+        type: mongoose.Schema.Types.Mixed,
         required: true,
         ref: 'Product'
     }
