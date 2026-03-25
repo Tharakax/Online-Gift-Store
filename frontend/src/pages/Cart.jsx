@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from 'lucide-react';
 
+// Component for the shopping cart page, displaying selected items and calculating totals
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal } = useContext(CartContext);
     const navigate = useNavigate();
@@ -19,6 +20,7 @@ const Cart = () => {
     const isFreeShipping = subtotal > 2500;
     const finalTotal = subtotal + shipping - discount;
 
+    // Proceed to the checkout page
     const handleCheckout = () => {
         navigate('/checkout');
     };

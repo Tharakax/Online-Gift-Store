@@ -4,6 +4,11 @@ import Topbar from '../components/Topbar';
 import { User, CreditCard, Package, LogOut, ShoppingBag } from 'lucide-react';
 import { Outlet, NavLink, Link } from 'react-router-dom';
 
+/**
+ * Renders the main layout for the user dashboard.
+ * Includes a sidebar with navigation links and an outlet for rendering nested dashboard routes.
+ * @returns {JSX.Element} The User Dashboard component.
+ */
 const UserDashboard = () => {
     const { user, logout } = useContext(AuthContext);
 

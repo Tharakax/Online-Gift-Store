@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// Define the schema for a Product in the database
 const productSchema = new mongoose.Schema(
     {
         name: {
@@ -37,6 +38,7 @@ const productSchema = new mongoose.Schema(
             ]
         }],
 
+        // Array of product image URLs
         images: [
             {
                 type: String   // image URL
@@ -61,4 +63,5 @@ const productSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// Export the Product model for use in controllers
 module.exports = mongoose.model("Product", productSchema);

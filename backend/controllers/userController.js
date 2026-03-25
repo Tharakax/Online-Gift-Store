@@ -8,6 +8,7 @@ const generateToken = (id) => {
     });
 };
 
+// Register a new user account
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -45,6 +46,7 @@ const registerUser = async (req, res) => {
     }
 };
 
+// Authenticate user and get token
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -71,6 +73,7 @@ const loginUser = async (req, res) => {
     }
 };
 
+// Add a shipping address for the logged-in user
 const addUserAddress = async (req, res) => {
     try {
         const userId = req.user._id; // Extracted from authMiddleware
@@ -88,6 +91,7 @@ const addUserAddress = async (req, res) => {
     }
 };
 
+// Update the password for the logged-in user
 const updatePassword = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -106,6 +110,7 @@ const updatePassword = async (req, res) => {
     }
 };
 
+// Retrieve all registered users
 const getUsers = async (req, res) => {
     try {
         const users = await userService.getAllUsers();
@@ -115,6 +120,7 @@ const getUsers = async (req, res) => {
     }
 };
 
+// Update user details by ID
 const updateUser = async (req, res) => {
     try {
         const user = await userService.updateUser(req.params.id, req.body);
@@ -127,6 +133,7 @@ const updateUser = async (req, res) => {
     }
 };
 
+// Delete a user by ID
 const deleteUser = async (req, res) => {
     try {
         await userService.deleteUser(req.params.id);

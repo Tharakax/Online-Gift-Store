@@ -7,7 +7,9 @@ import { CheckCircle, Download, Home, Package } from 'lucide-react';
 import Topbar from '../components/Topbar';
 import logo from '../assets/HappyMomentsicon.png';
 
+// Component to display order success message and receipt
 const OrderSuccess = () => {
+    // Access location state to get order details
     const location = useLocation();
     const navigate = useNavigate();
     const receiptRef = useRef();
@@ -23,6 +25,7 @@ const OrderSuccess = () => {
 
     if (!order) return null;
 
+    // Function to generate and download a PDF receipt of the order
     const downloadPDF = async () => {
         const input = receiptRef.current;
 

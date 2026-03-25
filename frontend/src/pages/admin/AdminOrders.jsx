@@ -1,5 +1,6 @@
 import { ShoppingBag } from 'lucide-react';
 
+// Admin component for managing and viewing all customer orders
 const AdminOrders = () => {
     return (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">

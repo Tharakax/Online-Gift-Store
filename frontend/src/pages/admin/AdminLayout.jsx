@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Package, ShoppingBag, CreditCard, MessageSquare, Users, LogOut, LayoutDashboard, PartyPopper } from 'lucide-react';
 
+// Shared layout component for the admin panel, including the sidebar navigation
 const AdminLayout = () => {
     const navigate = useNavigate();
 

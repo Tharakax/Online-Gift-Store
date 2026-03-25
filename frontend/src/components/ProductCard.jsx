@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 
+// Component that renders an individual product card
 const ProductCard = ({ product }) => {
+    // Access the cart context to enable adding products to the cart
     const { addToCart } = useContext(CartContext);
 
     return (
@@ -23,6 +25,7 @@ const ProductCard = ({ product }) => {
                 </div>
             </Link>
 
+            {/* Product info section */}
             <div className="p-5 flex flex-col flex-grow">
                 <Link to={`/product/${product._id}`}>
                     <h3 className="text-lg font-semibold text-slate-900 mb-1 hover:text-rose-600 transition-colors line-clamp-1">
@@ -35,6 +38,7 @@ const ProductCard = ({ product }) => {
                     <span className="text-xs text-slate-400 ml-1">(12 reviews)</span>
                 </div>
 
+                {/* Product price and Add-to-Cart button */}
                 <div className="mt-auto flex items-center justify-between pt-4 border-t border-slate-100">
                     <p className="text-xl font-bold text-slate-900">
                         Rs. {product.price ? product.price.toFixed(2) : '0.00'}

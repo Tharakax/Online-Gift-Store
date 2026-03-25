@@ -4,6 +4,7 @@ import { PackagePlus, Edit2, Trash2, X, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import mediaUpload from '../../utils/mediaUpload';
 
+// Admin component for managing the product catalog
 const AdminProducts = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);

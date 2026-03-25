@@ -1,5 +1,6 @@
 const productService = require('../services/productService');
 
+// Create a new product in the database
 const createProduct = async (req, res) => {
     try {
         const product = await productService.createProduct(req.body);
@@ -9,6 +10,7 @@ const createProduct = async (req, res) => {
     }
 };
 
+// Retrieve all products
 const getProducts = async (req, res) => {
     try {
         const products = await productService.getAllProducts();
@@ -18,6 +20,7 @@ const getProducts = async (req, res) => {
     }
 };
 
+// Retrieve a single product by its ID
 const getProduct = async (req, res) => {
     try {
         const product = await productService.getProductById(req.params.id);
@@ -30,6 +33,7 @@ const getProduct = async (req, res) => {
     }
 };
 
+// Update an existing product by its ID
 const updateProduct = async (req, res) => {
     try {
         const product = await productService.updateProduct(req.params.id, req.body);
@@ -42,6 +46,7 @@ const updateProduct = async (req, res) => {
     }
 };
 
+// Delete a product by its ID
 const deleteProduct = async (req, res) => {
     try {
         const product = await productService.deleteProduct(req.params.id);

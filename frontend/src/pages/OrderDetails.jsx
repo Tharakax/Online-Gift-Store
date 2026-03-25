@@ -7,6 +7,11 @@ import { AuthContext } from '../context/AuthContext';
 import Topbar from '../components/Topbar';
 import { CreditCard, Truck, MapPin, Package, CheckCircle2 } from 'lucide-react';
 
+/**
+ * Renders the checkout details page where users provide shipping and payment information.
+ * Handles the logic for form state, validation, and placing the order.
+ * @returns {JSX.Element} The Order Details component.
+ */
 const OrderDetails = () => {
     const navigate = useNavigate();
     const { cart, getCartTotal, clearCart } = useContext(CartContext);
@@ -36,6 +41,12 @@ const OrderDetails = () => {
 
     const [errors, setErrors] = useState({});
 
+    /**
+     * Handles changes for input fields in both address and payment sections.
+     * Applies formatting rules such as grouping card number digits and adding slashes to expiry dates.
+     * @param {React.ChangeEvent<HTMLInputElement>} e - The input change event.
+     * @param {string} section - The section of the form being updated ('address' or 'payment').
+     */
     const handleInputChange = (e, section) => {
         const { name, value } = e.target;
         let formattedValue = value;
@@ -76,6 +87,11 @@ const OrderDetails = () => {
         }
     };
 
+    /**
+     * Validates the shipping address and payment details provided by the user.
+     * Sets error messages for any invalid fields.
+     * @returns {boolean} True if the form is valid, false otherwise.
+     */
     const validateForm = () => {
         const newErrors = {};
 
@@ -120,6 +136,10 @@ const OrderDetails = () => {
         }
 
         // Fetch User's saved payment methods
+        /**
+         * Fetches the saved payment methods for the authenticated user from the backend.
+         * Sets the saved cards in the component state if successful.
+         */
         const fetchPaymentMethods = async () => {
             try {
                 const { data } = await axios.get('/api/payment-methods', {
@@ -144,6 +164,12 @@ const OrderDetails = () => {
     const taxPrice = 0; // Configured at 0 for now
     const totalPrice = subtotal + shippingPrice - discountPrice + taxPrice;
 
+    /**
+     * Handles the submission of the order.
+     * Validates the form, constructs the order payload, and sends a POST request to the backend.
+     * Redirects to the order success page upon successful order placement.
+     * @param {React.FormEvent} e - The form submission event.
+     */
     const handlePlaceOrder = async (e) => {
         e.preventDefault();
 

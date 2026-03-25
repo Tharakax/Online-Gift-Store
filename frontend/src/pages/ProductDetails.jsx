@@ -5,6 +5,7 @@ import { ArrowLeft, ShoppingCart, Heart, Star, Share2 } from 'lucide-react';
 import Topbar from '../components/Topbar';
 import { CartContext } from '../context/CartContext';
 
+// Component to display detailed information for a single product
 const ProductDetails = () => {
     const { id } = useParams();
     const { addToCart } = useContext(CartContext);
@@ -12,6 +13,7 @@ const ProductDetails = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    // Fetch product details from the API based on the product ID
     useEffect(() => {
         const fetchProduct = async () => {
             try {

@@ -1,8 +1,6 @@
 const orderService = require('../services/orderService');
 
-// @desc    Create new order
-// @route   POST /api/orders
-// @access  Private
+// Create a new order with the provided items and details
 const addOrderItems = async (req, res) => {
     try {
         const {
@@ -15,6 +13,7 @@ const addOrderItems = async (req, res) => {
             totalPrice,
         } = req.body;
 
+        // Validate that order contains items
         if (!orderItems || orderItems.length === 0) {
             return res.status(400).json({ success: false, message: 'No order items' });
         }
@@ -30,6 +29,7 @@ const addOrderItems = async (req, res) => {
             totalPrice
         };
 
+        // Save the new order to the database
         const createdOrder = await orderService.createOrder(orderData);
 
         return res.status(201).json({
@@ -43,9 +43,7 @@ const addOrderItems = async (req, res) => {
     }
 };
 
-// @desc    Get logged in user orders
-// @route   GET /api/orders/myorders
-// @access  Private
+// Retrieve all orders for the currently authenticated user
 const getMyOrders = async (req, res) => {
     try {
         const orders = await orderService.getUserOrders(req.user._id);
@@ -60,6 +58,7 @@ const getMyOrders = async (req, res) => {
     }
 };
 
+// Export order controller methods
 module.exports = {
     addOrderItems,
     getMyOrders

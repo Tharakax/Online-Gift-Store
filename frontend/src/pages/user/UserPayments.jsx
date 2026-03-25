@@ -4,6 +4,7 @@ import { CreditCard, Plus, X, Edit2, Trash2, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
 
+// Component for users to manage their saved payment methods
 const UserPayments = () => {
     const { user } = useContext(AuthContext);
     const [paymentMethods, setPaymentMethods] = useState([]);
@@ -22,12 +23,14 @@ const UserPayments = () => {
 
     const [errors, setErrors] = useState({});
 
+    // Fetch user payment methods on component mount
     useEffect(() => {
         if (user) {
             fetchPaymentMethods();
         }
     }, [user]);
 
+    // Retrieve the user's saved payment methods from the backend
     const fetchPaymentMethods = async () => {
         try {
             const { data } = await axios.get('/api/payment-methods', {
@@ -41,6 +44,7 @@ const UserPayments = () => {
         }
     };
 
+    // Format card details in real time as the user types
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         let formattedValue = value;
@@ -72,6 +76,7 @@ const UserPayments = () => {
         }
     };
 
+    // Validate the payment form before submission
     const validateForm = () => {
         const newErrors = {};
 
@@ -105,6 +110,7 @@ const UserPayments = () => {
         return Object.keys(newErrors).length === 0;
     };
 
+    // Submit the new or edited payment method to the backend
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -140,6 +146,7 @@ const UserPayments = () => {
         }
     };
 
+    // Delete a saved payment method
     const handleDelete = async (id) => {
         if (!window.confirm("Are you sure you want to delete this payment method?")) return;
 

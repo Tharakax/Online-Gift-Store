@@ -4,6 +4,7 @@ import { Users, Edit2, Trash2, X, Shield, User as UserIcon, Calendar, Mail } fro
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+// Admin component for viewing and managing user accounts and roles
 const AdminUsers = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [users, setUsers] = useState([]);
@@ -20,6 +21,7 @@ const AdminUsers = () => {
     // Form State (for role change)
     const [editRole, setEditRole] = useState('');
 
+    // Fetch all registered users from the database
     const fetchUsers = async () => {
         try {
             const config = {
@@ -42,6 +44,7 @@ const AdminUsers = () => {
         }
     }, [currentUser]);
 
+    // Update the selected user's role (e.g., promote to admin)
     const handleEditSubmit = async (e) => {
         e.preventDefault();
         if (!selectedUser) return;

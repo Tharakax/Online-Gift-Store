@@ -7,6 +7,7 @@ import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircl
 import { AuthContext } from '../../context/AuthContext';
 import logo from '../../assets/HappyMomentsicon.png';
 
+// Component for users to view their order history and receipts
 const UserOrders = () => {
     const { user } = useContext(AuthContext);
     const [orders, setOrders] = useState([]);
@@ -17,6 +18,7 @@ const UserOrders = () => {
     // Using a separate ref exclusively for capturing the receipt content
     const receiptRef = useRef(null);
 
+    // Fetch all orders for the logged-in user when the component loads
     useEffect(() => {
         const fetchOrders = async () => {
             try {
@@ -40,6 +42,7 @@ const UserOrders = () => {
         }
     }, [user]);
 
+    // Function to download the receipt for the currently selected order as a PDF
     const downloadPDF = async () => {
         if (!receiptRef.current || !selectedOrder) return;
 
@@ -70,6 +73,7 @@ const UserOrders = () => {
         }
     };
 
+    // Helper component to render styled status badges
     const StatusBadge = ({ status }) => {
         switch (status) {
             case 'Pending':

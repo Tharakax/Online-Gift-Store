@@ -1,3 +1,4 @@
+// Component for the main admin overview displaying general statistics
 const AdminDashboard = () => {
     return (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">

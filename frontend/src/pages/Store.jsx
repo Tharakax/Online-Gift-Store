@@ -6,6 +6,7 @@ import Sidebar from '../components/Sidebar';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
 
+// Main storefront component displaying the product catalog and categories
 const Store = () => {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
@@ -22,6 +23,7 @@ const Store = () => {
         setSelectedCategory(category);
     }, [location.search]);
 
+    // Fetch all products to populate the store grid
     useEffect(() => {
         const fetchProducts = async () => {
             try {

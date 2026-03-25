@@ -22,6 +22,7 @@ const detectCardType = (cardNumber) => {
     return 'Unknown';
 }
 
+// Add a new payment method for the authenticated user
 const addPaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -52,6 +53,7 @@ const addPaymentMethod = async (req, res) => {
     }
 };
 
+// Get all saved payment methods for the authenticated user
 const getPaymentMethods = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -66,6 +68,7 @@ const getPaymentMethods = async (req, res) => {
     }
 };
 
+// Delete a specific payment method by its ID
 const deletePaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -86,6 +89,7 @@ const deletePaymentMethod = async (req, res) => {
     }
 }
 
+// Update details of an existing payment method
 const updatePaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -118,6 +122,7 @@ const updatePaymentMethod = async (req, res) => {
     }
 };
 
+// Export payment controller methods
 module.exports = {
     addPaymentMethod,
     getPaymentMethods,

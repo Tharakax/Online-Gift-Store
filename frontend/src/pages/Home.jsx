@@ -38,6 +38,7 @@ export default function HappyMoments() {
     const [visibleSections, setVisibleSections] = useState({});
     const sectionRefs = useRef({});
 
+    // Fetch top products to display on the homepage
     useEffect(() => {
         const fetchProducts = async () => {
             try {
@@ -65,6 +66,7 @@ export default function HappyMoments() {
         fetchProducts();
     }, []);
 
+    // Timer to automatically cycle through the hero section slides
     useEffect(() => {
         const timer = setInterval(() => {
             setAnimating(true);
@@ -76,12 +78,14 @@ export default function HappyMoments() {
         return () => clearInterval(timer);
     }, []);
 
+    // Track page scroll position for UI elements 
     useEffect(() => {
         const handleScroll = () => setScrollY(window.scrollY);
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Use Intersection Observer to trigger reveal animations when sections become visible
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -97,6 +101,7 @@ export default function HappyMoments() {
         return () => observer.disconnect();
     }, []);
 
+    // Helper function to register section refs for the intersection observer
     const registerRef = (id) => (el) => {
         sectionRefs.current[id] = el;
     };

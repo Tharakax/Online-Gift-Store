@@ -26,6 +26,7 @@ const getItemsKey = (occasionString) => {
     }
 };
 
+// Admin component for creating and managing gift occasions and add-ons
 const AdminOccasions = () => {
     const [occasions, setOccasions] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -47,6 +48,7 @@ const AdminOccasions = () => {
         fetchOccasions();
     }, []);
 
+    // Fetch all occasions from the database
     const fetchOccasions = async () => {
         setIsLoading(true);
         try {
@@ -59,6 +61,7 @@ const AdminOccasions = () => {
         }
     };
 
+    // Open the modal for adding a new occasion or editing an existing one
     const handleOpenModal = (occasionData = null) => {
         if (occasionData) {
             setIsEditMode(true);
@@ -91,6 +94,7 @@ const AdminOccasions = () => {
         setFormData({ occasion: "Birthday", basePrice: 0, items: [] });
     };
 
+    // Add a new sub-item (add-on) to the occasion's item list
     const handleAddItem = (e) => {
         e.preventDefault();
         const name = newItemName.trim();
@@ -126,6 +130,7 @@ const AdminOccasions = () => {
         }));
     };
 
+    // Submit the occasion form to create or update the occasion in the database
     const handleSubmit = async (e) => {
         e.preventDefault();
 

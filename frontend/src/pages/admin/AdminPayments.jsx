@@ -1,5 +1,6 @@
 import { CreditCard } from 'lucide-react';
 
+// Admin component for viewing system-wide payments and transactions
 const AdminPayments = () => {
     return (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
