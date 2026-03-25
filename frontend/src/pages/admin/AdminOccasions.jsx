@@ -26,6 +26,11 @@ const getItemsKey = (occasionString) => {
     }
 };
 
+/**
+ * AdminOccasions Component
+ * Allows administrators to configure predefined occasion bundles, setting base prices 
+ * and defining lists of customizable add-on items for users to select from.
+ */
 const AdminOccasions = () => {
     const [occasions, setOccasions] = useState([]);
     const [isLoading, setIsLoading] = useState(true);

@@ -8,6 +8,9 @@ const generateToken = (id) => {
     });
 };
 
+// @desc    Register a new user
+// @route   POST /api/users
+// @access  Public
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -45,6 +48,9 @@ const registerUser = async (req, res) => {
     }
 };
 
+// @desc    Authenticate a user & get token
+// @route   POST /api/users/login
+// @access  Public
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -71,6 +77,9 @@ const loginUser = async (req, res) => {
     }
 };
 
+// @desc    Add a new address to user profile
+// @route   POST /api/users/address
+// @access  Private
 const addUserAddress = async (req, res) => {
     try {
         const userId = req.user._id; // Extracted from authMiddleware
@@ -88,6 +97,9 @@ const addUserAddress = async (req, res) => {
     }
 };
 
+// @desc    Update user password
+// @route   PUT /api/users/password
+// @access  Private
 const updatePassword = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -106,6 +118,9 @@ const updatePassword = async (req, res) => {
     }
 };
 
+// @desc    Get all users
+// @route   GET /api/users
+// @access  Private/Admin
 const getUsers = async (req, res) => {
     try {
         const users = await userService.getAllUsers();
@@ -115,6 +130,9 @@ const getUsers = async (req, res) => {
     }
 };
 
+// @desc    Update user profile by ID
+// @route   PUT /api/users/:id
+// @access  Private/Admin
 const updateUser = async (req, res) => {
     try {
         const user = await userService.updateUser(req.params.id, req.body);
@@ -127,6 +145,9 @@ const updateUser = async (req, res) => {
     }
 };
 
+// @desc    Update logged in user profile
+// @route   PUT /api/users/profile
+// @access  Private
 const updateUserProfile = async (req, res) => {
     try {
         const user = await userService.updateUser(req.user._id, req.body);
@@ -149,6 +170,9 @@ const updateUserProfile = async (req, res) => {
     }
 };
 
+// @desc    Delete user
+// @route   DELETE /api/users/:id
+// @access  Private/Admin
 const deleteUser = async (req, res) => {
     try {
         await userService.deleteUser(req.params.id);

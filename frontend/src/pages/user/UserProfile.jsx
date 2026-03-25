@@ -8,6 +8,11 @@ const sriLankaProvinces = [
     "North-Western", "North-Central", "Uva", "Sabaragamuwa"
 ];
 
+/**
+ * UserProfile Component
+ * Displays and allows editing of user profile information, such as name and email.
+ * Includes modals for adding/editing a shipping address and changing the account password.
+ */
 const UserProfile = () => {
     const { user, addAddress, updatePassword, updateProfile } = useContext(AuthContext);
     const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);

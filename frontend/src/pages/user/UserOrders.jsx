@@ -7,6 +7,10 @@ import { Package, Search, Calendar, DollarSign, Download, CreditCard, CheckCircl
 import { AuthContext } from '../../context/AuthContext';
 import logo from '../../assets/HappyMomentsicon.png';
 
+/**
+ * ReviewModal Component
+ * A modal that allows users to submit a rating and text review for a specific purchased item.
+ */
 const ReviewModal = ({ item, orderId, onClose, onSuccess, user }) => {
     const [rating, setRating] = useState(5);
     const [comment, setComment] = useState('');
@@ -93,6 +97,12 @@ const ReviewModal = ({ item, orderId, onClose, onSuccess, user }) => {
     );
 };
 
+/**
+ * UserOrders Component
+ * Enables viewing of the user's past and current orders. 
+ * Allows users to view order details, download receipts as PDF, cancel pending orders, 
+ * and leave reviews for delivered items.
+ */
 const UserOrders = () => {
     const { user } = useContext(AuthContext);
     const [orders, setOrders] = useState([]);

@@ -4,6 +4,11 @@ import { MessageSquare, Mail, User, Clock, CheckCircle, Circle, Trash2, Filter, 
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminFeedbacks Component
+ * Allows administrators to read and manage contact inquiries embedded from the 
+ * ContactUs page. Support tickets can be marked as read or replied.
+ */
 const AdminFeedbacks = () => {
     const { user } = useContext(AuthContext);
     const [feedbacks, setFeedbacks] = useState([]);

@@ -22,6 +22,9 @@ const detectCardType = (cardNumber) => {
     return 'Unknown';
 }
 
+// @desc    Add a new payment method
+// @route   POST /api/payment-methods
+// @access  Private
 const addPaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -52,6 +55,9 @@ const addPaymentMethod = async (req, res) => {
     }
 };
 
+// @desc    Get user's payment methods
+// @route   GET /api/payment-methods
+// @access  Private
 const getPaymentMethods = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -66,6 +72,9 @@ const getPaymentMethods = async (req, res) => {
     }
 };
 
+// @desc    Delete a payment method
+// @route   DELETE /api/payment-methods/:id
+// @access  Private
 const deletePaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;
@@ -86,6 +95,9 @@ const deletePaymentMethod = async (req, res) => {
     }
 }
 
+// @desc    Update a payment method
+// @route   PUT /api/payment-methods/:id
+// @access  Private
 const updatePaymentMethod = async (req, res) => {
     try {
         const userId = req.user._id;

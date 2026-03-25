@@ -18,6 +18,11 @@ import {
 import { AuthContext } from '../../context/AuthContext';
 import logo from '../../assets/HappyMomentsicon.png';
 
+/**
+ * AdminPayments Component
+ * Provides administrators with a detailed view of all verified financial transactions, 
+ * including total revenue tracking and the ability to download payment receipts.
+ */
 const AdminPayments = () => {
     const { user } = useContext(AuthContext);
     const [orders, setOrders] = useState([]);

@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 
+/**
+ * RandomItemsSlider Component
+ * Displays a horizontally scrollable slider of up to 6 randomly selected products.
+ * Used as a "Surprise Gifts" or "Recommended" section.
+ */
 const RandomItemsSlider = ({ products = [] }) => {
     const [randomItems, setRandomItems] = useState([]);
 

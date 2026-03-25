@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// Schema for storing user payment methods
 const paymentMethodSchema = new mongoose.Schema(
     {
         user: {

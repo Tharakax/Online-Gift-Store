@@ -1,6 +1,11 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Gift, Heart, Sparkles, Cake, Snowflake, Sun, Calendar, Star, Moon, Award, Crown } from 'lucide-react';
 
+/**
+ * HeroSlider Component
+ * Displays a dynamic, auto-playing carousel of featured occasions and gifts.
+ * Includes fallback images, timer-based sliding, and manual navigation controls.
+ */
 const HeroSlider = ({ items = [] }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [imageErrors, setImageErrors] = useState({});

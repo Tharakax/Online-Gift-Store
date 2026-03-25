@@ -6,6 +6,11 @@ import Sidebar from '../components/Sidebar';
 import ProductCard from '../components/ProductCard';
 import Footer from '../components/Footer';
 
+/**
+ * Store Component
+ * The main product listing page that fetches all items and allows filtering 
+ * them by category and maximum price via the Sidebar component.
+ */
 const Store = () => {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);

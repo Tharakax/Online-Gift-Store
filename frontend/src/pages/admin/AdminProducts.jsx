@@ -5,6 +5,11 @@ import toast from 'react-hot-toast';
 import mediaUpload from '../../utils/mediaUpload';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminProducts Component
+ * The central catalog management interface, allowing admins to create, edit, 
+ * and delete products, manage pricing, set categories, and upload images.
+ */
 const AdminProducts = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [products, setProducts] = useState([]);

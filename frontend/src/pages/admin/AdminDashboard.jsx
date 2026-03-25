@@ -14,6 +14,11 @@ import {
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminDashboard Component
+ * Displays top-level key performance indicators (KPIs) for the store, such as 
+ * total sales, orders, users, and top-selling/least-selling inventory items.
+ */
 const AdminDashboard = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [stats, setStats] = useState(null);

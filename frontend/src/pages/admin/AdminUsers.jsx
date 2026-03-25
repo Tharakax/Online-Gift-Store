@@ -4,6 +4,11 @@ import { Users, Edit2, Trash2, X, Shield, User as UserIcon, Calendar, Mail } fro
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminUsers Component
+ * Allows administrators to monitor registered accounts, modify user access roles 
+ * (promoting to admin or demoting to customer), and remove users from the system.
+ */
 const AdminUsers = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [users, setUsers] = useState([]);

@@ -4,6 +4,11 @@ import { Eye, EyeOff, ShoppingBag, ArrowRight } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import Topbar from '../components/Topbar';
 
+/**
+ * Login Component
+ * Provides a form for users to authenticate. Redirects admins to the admin dashboard,
+ * and regular users to the home page upon successful login.
+ */
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');

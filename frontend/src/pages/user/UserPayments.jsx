@@ -4,6 +4,11 @@ import { CreditCard, Plus, X, Edit2, Trash2, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
 
+/**
+ * UserPayments Component
+ * Allows users to view, add, edit, and delete their saved payment methods.
+ * Includes form validation for card number, expiry date, and CVC.
+ */
 const UserPayments = () => {
     const { user } = useContext(AuthContext);
     const [paymentMethods, setPaymentMethods] = useState([]);

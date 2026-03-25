@@ -7,6 +7,11 @@ import { AuthContext } from '../context/AuthContext';
 import Topbar from '../components/Topbar';
 import { CreditCard, Truck, MapPin, Package, CheckCircle2 } from 'lucide-react';
 
+/**
+ * OrderDetails Component
+ * The checkout page where users provide a shipping address, select a payment method,
+ * validate their input, and finalize the order placement.
+ */
 const OrderDetails = () => {
     const navigate = useNavigate();
     const { cart, getCartTotal, clearCart } = useContext(CartContext);

@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
+// Schema for storing user addresses
 const addressSchema = new mongoose.Schema({
     fullName: { type: String },
     phone: { type: String },
@@ -11,6 +12,7 @@ const addressSchema = new mongoose.Schema({
     country: { type: String }
 });
 
+// Main schema for user accounts, including roles, addresses, and wishlist
 const userSchema = new mongoose.Schema(
     {
         name: {

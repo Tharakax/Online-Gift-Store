@@ -4,6 +4,11 @@ import { Eye, EyeOff, ShoppingBag, ArrowRight } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import Topbar from '../components/Topbar';
 
+/**
+ * Register Component
+ * Provides a form for new users to create an account, validating inputs
+ * and routing them appropriately upon successful registration.
+ */
 const Register = () => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');

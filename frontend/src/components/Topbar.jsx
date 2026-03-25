@@ -5,6 +5,11 @@ import { AuthContext } from '../context/AuthContext';
 import { CartContext } from '../context/CartContext';
 import { LogOut } from 'lucide-react';
 
+/**
+ * Topbar Component
+ * The main desktop navigation bar. Handles scrolling visual effects, 
+ * routing links, shopping cart item count, and user authentication state (login/logout/dropdown).
+ */
 const Topbar = () => {
     const [scrollY, setScrollY] = useState(0);
     const [showDropdown, setShowDropdown] = useState(false);

@@ -4,6 +4,11 @@ import { Package, ShoppingBag, CreditCard, MessageSquare, Users, LogOut, LayoutD
 import { AuthContext } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
 
+/**
+ * AdminLayout Component
+ * Provides the persistent layout wrapper for the admin dashboard, including 
+ * a side navigation menu and top header. It enforces admin-only access control.
+ */
 const AdminLayout = () => {
     const { user, loading } = useContext(AuthContext);
     const navigate = useNavigate();

@@ -17,6 +17,11 @@ import {
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminOrders Component
+ * Enables administrators to manage customer orders, track fulfillment stages, 
+ * view detailed order receipts, and dynamically update order statuses.
+ */
 const AdminOrders = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [orders, setOrders] = useState([]);

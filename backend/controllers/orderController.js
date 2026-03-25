@@ -3,6 +3,7 @@ const orderService = require('../services/orderService');
 // @desc    Create new order
 // @route   POST /api/orders
 // @access  Private
+// Handles the creation of a new order by verifying order items and calculating totals.
 const addOrderItems = async (req, res) => {
     try {
         const {
@@ -46,6 +47,7 @@ const addOrderItems = async (req, res) => {
 // @desc    Get logged in user orders
 // @route   GET /api/orders/myorders
 // @access  Private
+// Retrieves all orders associated with the currently authenticated user.
 const getMyOrders = async (req, res) => {
     try {
         const orders = await orderService.getUserOrders(req.user._id);
@@ -63,6 +65,7 @@ const getMyOrders = async (req, res) => {
 // @desc    Get all orders
 // @route   GET /api/orders
 // @access  Private/Admin
+// Retrieves all orders in the database for admin view.
 const getOrders = async (req, res) => {
     try {
         const orders = await orderService.getAllOrders();
@@ -79,6 +82,7 @@ const getOrders = async (req, res) => {
 // @desc    Update order status
 // @route   PUT /api/orders/:id/status
 // @access  Private/Admin
+// Updates the status of an existing order and sets delivery details if applicable.
 const updateOrderStatus = async (req, res) => {
     try {
         const { status } = req.body;
@@ -112,6 +116,7 @@ const updateOrderStatus = async (req, res) => {
 // @desc    Cancel an order
 // @route   PUT /api/orders/:id/cancel
 // @access  Private
+// Allows a user to cancel their order if it hasn't been shipped or processed yet.
 const cancelOrder = async (req, res) => {
     try {
         const order = await orderService.getOrderById(req.params.id);

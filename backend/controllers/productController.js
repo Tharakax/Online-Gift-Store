@@ -1,6 +1,9 @@
 const productService = require('../services/productService');
 const Product = require('../models/productModel');
 
+// @desc    Create a new product
+// @route   POST /api/products
+// @access  Private/Admin
 const createProduct = async (req, res) => {
     try {
         const product = await productService.createProduct(req.body);
@@ -10,6 +13,9 @@ const createProduct = async (req, res) => {
     }
 };
 
+// @desc    Get all products
+// @route   GET /api/products
+// @access  Public
 const getProducts = async (req, res) => {
     try {
         const products = await productService.getAllProducts();
@@ -19,6 +25,9 @@ const getProducts = async (req, res) => {
     }
 };
 
+// @desc    Get a single product by ID
+// @route   GET /api/products/:id
+// @access  Public
 const getProduct = async (req, res) => {
     try {
         const product = await productService.getProductById(req.params.id);
@@ -31,6 +40,9 @@ const getProduct = async (req, res) => {
     }
 };
 
+// @desc    Update a product
+// @route   PUT /api/products/:id
+// @access  Private/Admin
 const updateProduct = async (req, res) => {
     try {
         const product = await productService.updateProduct(req.params.id, req.body);
@@ -43,6 +55,9 @@ const updateProduct = async (req, res) => {
     }
 };
 
+// @desc    Delete a product
+// @route   DELETE /api/products/:id
+// @access  Private/Admin
 const deleteProduct = async (req, res) => {
     try {
         const product = await productService.deleteProduct(req.params.id);
@@ -55,6 +70,9 @@ const deleteProduct = async (req, res) => {
     }
 };
 
+// @desc    Get products reviewed by the user
+// @route   GET /api/products/reviewed
+// @access  Private
 const getReviewedProducts = async (req, res) => {
     try {
         // Use req.user._id explicitly
@@ -71,6 +89,9 @@ const getReviewedProducts = async (req, res) => {
     }
 };
 
+// @desc    Create a new review for a product
+// @route   POST /api/products/:id/reviews
+// @access  Private
 const createProductReview = async (req, res) => {
     try {
         const { rating, comment } = req.body;

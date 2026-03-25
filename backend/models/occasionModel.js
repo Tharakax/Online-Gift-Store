@@ -1,10 +1,12 @@
 const mongoose = require("mongoose");
 
+// Schema for individual items within an occasion bundle
 const itemSchema = new mongoose.Schema({
     name: { type: String, required: true },
     price: { type: Number, required: true, default: 0 }
 }, { _id: false });
 
+// Main schema for predefined gift occasions and their associated items
 const occasionSchema = new mongoose.Schema({
     occasion: {
         type: String,

@@ -2,6 +2,11 @@ import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Mail } from 'lucide-react';
 import logo from '../assets/HappyMomentsicon.png';
 
+/**
+ * Footer Component
+ * Renders the main footer for the application, including quick links, 
+ * social media icons, customer service links, and copyright information.
+ */
 const Footer = () => {
     return (
         <footer className="bg-slate-900 text-slate-300 py-12 mt-auto">

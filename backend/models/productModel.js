@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// Schema for user reviews on a product
 const reviewSchema = new mongoose.Schema(
     {
         name: { type: String, required: true },
@@ -14,6 +15,7 @@ const reviewSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+// Main schema for products available in the store
 const productSchema = new mongoose.Schema(
     {
         name: {

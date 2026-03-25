@@ -5,6 +5,10 @@ import toast from 'react-hot-toast';
 import Topbar from '../components/Topbar';
 import Footer from '../components/Footer';
 
+/**
+ * ContactUs Component
+ * Provides a form for users to send feedback or inquiries, and displays contact information.
+ */
 const ContactUs = () => {
     const [formData, setFormData] = useState({
         name: '',

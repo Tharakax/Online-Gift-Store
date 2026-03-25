@@ -36,6 +36,11 @@ const heroSlides = [
     },
 ];
 
+/**
+ * Home Component (HappyMoments)
+ * The main landing page of the application featuring a dynamic hero slider, 
+ * featured product showcase, promotional banners, and newsletter signup.
+ */
 export default function HappyMoments() {
     const [products, setProducts] = useState([]);
     const [slide, setSlide] = useState(0);

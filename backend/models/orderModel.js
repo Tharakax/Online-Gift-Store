@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// Schema for individual items within an order
 const subItemSchema = new mongoose.Schema({
     name: { type: String, required: true },
     price: { type: Number, required: true },
@@ -16,6 +17,7 @@ const subItemSchema = new mongoose.Schema({
     }
 }, { _id: false });
 
+// Schema for the delivery address of an order
 const shippingAddressSchema = new mongoose.Schema({
     address: { type: String, required: true },
     city: { type: String, required: true },
@@ -23,6 +25,7 @@ const shippingAddressSchema = new mongoose.Schema({
     country: { type: String, required: true }
 }, { _id: false });
 
+// Main schema for user orders, including items, pricing, and shipping status
 const orderSchema = new mongoose.Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,

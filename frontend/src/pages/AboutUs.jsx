@@ -4,6 +4,10 @@ import { Heart, ShieldCheck, Truck, Sparkles, ArrowRight, Github, Twitter, Insta
 import Topbar from '../components/Topbar';
 import Footer from '../components/Footer';
 
+/**
+ * AboutUs Component
+ * Displays the company's story, mission, core values, and the "HappyMoments Promise" features.
+ */
 const AboutUs = () => {
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col font-sans">

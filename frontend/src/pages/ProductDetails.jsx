@@ -5,6 +5,11 @@ import { ArrowLeft, ShoppingCart, Heart, Star, Share2 } from 'lucide-react';
 import Topbar from '../components/Topbar';
 import { CartContext } from '../context/CartContext';
 
+/**
+ * ProductDetails Component
+ * Fetches and displays the full details of a specific product, including image, 
+ * pricing, stock status, description, and user reviews. Allows adding to cart.
+ */
 const ProductDetails = () => {
     const { id } = useParams();
     const { addToCart } = useContext(CartContext);

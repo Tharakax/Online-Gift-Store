@@ -5,6 +5,7 @@ const User = require('../models/userModel');
 // @desc    Get dashboard stats
 // @route   GET /api/admin/stats
 // @access  Private/Admin
+// Aggregates statistics for the admin dashboard, including total orders, products, users, and sales performance.
 const getDashboardStats = async (req, res) => {
     try {
         // 1. Basic Counts

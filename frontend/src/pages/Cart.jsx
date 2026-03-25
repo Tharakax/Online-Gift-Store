@@ -3,6 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight, ArrowLeft } from 'lucide-react';
 
+/**
+ * Cart Component
+ * Displays the user's selected items, calculates the subtotal, shipping, and discount, 
+ * and provides options to adjust quantity or remove items before proceeding to checkout.
+ */
 const Cart = () => {
     const { cart, removeFromCart, updateQuantity, getCartTotal } = useContext(CartContext);
     const navigate = useNavigate();

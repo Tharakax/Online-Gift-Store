@@ -4,6 +4,11 @@ import Topbar from '../components/Topbar';
 import { User, CreditCard, Package, LogOut, ShoppingBag } from 'lucide-react';
 import { Outlet, NavLink, Link } from 'react-router-dom';
 
+/**
+ * UserDashboard Component
+ * The layout wrapper for all user-specific pages (Profile, Orders, Payments).
+ * Renders a side navigation menu and handles user sign out.
+ */
 const UserDashboard = () => {
     const { user, logout } = useContext(AuthContext);
 

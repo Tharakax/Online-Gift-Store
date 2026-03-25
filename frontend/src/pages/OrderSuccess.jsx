@@ -7,6 +7,11 @@ import { CheckCircle, Download, Home, Package } from 'lucide-react';
 import Topbar from '../components/Topbar';
 import logo from '../assets/HappyMomentsicon.png';
 
+/**
+ * OrderSuccess Component
+ * Displays a confirmation page after a successful order placement, 
+ * including full order receipt details and the ability to download it as a PDF.
+ */
 const OrderSuccess = () => {
     const location = useLocation();
     const navigate = useNavigate();

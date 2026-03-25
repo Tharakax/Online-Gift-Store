@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Define the schema for user feedback and contact messages
 const feedbackSchema = new mongoose.Schema(
     {
         name: {

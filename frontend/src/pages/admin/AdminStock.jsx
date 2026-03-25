@@ -4,6 +4,11 @@ import { Layers, Save, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-rea
 import toast from 'react-hot-toast';
 import { AuthContext } from '../../context/AuthContext';
 
+/**
+ * AdminStock Component
+ * A specialized inventory management view that highlights low-stock items and 
+ * provides a streamlined interface for quickly adjusting product quantities.
+ */
 const AdminStock = () => {
     const { user: currentUser } = useContext(AuthContext);
     const [products, setProducts] = useState([]);

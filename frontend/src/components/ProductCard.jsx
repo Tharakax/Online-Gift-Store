@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 
+/**
+ * ProductCard Component
+ * Displays an individual product's thumbnail, name, categories, rating, and price.
+ * Includes a button to add the product directly to the shopping cart.
+ */
 const ProductCard = ({ product }) => {
     const { addToCart } = useContext(CartContext);
 

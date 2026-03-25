@@ -14,6 +14,11 @@ const categories = [
     "Other"
 ];
 
+/**
+ * Sidebar Component
+ * Displays a list of product categories and a price range filter slider.
+ * Typically used on the main store page for filtering products.
+ */
 const Sidebar = ({ selectedCategory, onSelectCategory, maxPrice, setMaxPrice }) => {
     return (
         <aside className="w-64 flex-shrink-0 hidden lg:block">

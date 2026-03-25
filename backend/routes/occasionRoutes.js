@@ -8,6 +8,7 @@ const {
     deleteOccasion
 } = require('../controllers/occasionController');
 
+// Public routes for working with occasions 
 router.route('/')
     .post(createOccasion)
     .get(getOccasions);

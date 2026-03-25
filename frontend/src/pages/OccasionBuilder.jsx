@@ -18,6 +18,11 @@ const getItemsKey = (occasionString) => {
     }
 };
 
+/**
+ * OccasionBuilder Component
+ * Allows users to select an occasion, customize a gift bundle with optional add-ons,
+ * specify delivery details, and add the curated package to their cart.
+ */
 const OccasionBuilder = () => {
     const { addToCart } = useContext(CartContext);
 
