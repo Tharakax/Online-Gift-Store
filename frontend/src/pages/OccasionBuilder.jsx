@@ -1,9 +1,20 @@
 import { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
-import { ShoppingCart, PartyPopper, Check, Gift, CheckCircle2 } from 'lucide-react';
+import { ShoppingCart, PartyPopper, Check, Gift, CheckCircle2, Sparkles } from 'lucide-react';
 import { CartContext } from '../context/CartContext';
 import Topbar from '../components/Topbar';
+import ProductCard from '../components/ProductCard';
+
+const OCCASION_TO_CATEGORY = {
+    "Birthday": "Birthday",
+    "Anniversary": "Anniversary",
+    "Wedding": "Wedding",
+    "ValentinesDay": "Valentine",
+    "MothersDay": "For Girls",
+    "FathersDay": "For Boys",
+    "OfficeGifts": "Unisex"
+};
 
 const getItemsKey = (occasionString) => {
     switch (occasionString) {
@@ -27,6 +38,7 @@ const OccasionBuilder = () => {
     const { addToCart } = useContext(CartContext);
 
     const [occasions, setOccasions] = useState([]);
+    const [allProducts, setAllProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
 
     // The currently active occasion panel the user is viewing
@@ -40,19 +52,22 @@ const OccasionBuilder = () => {
     const [description, setDescription] = useState("");
 
     useEffect(() => {
-        const fetchOccasions = async () => {
+        const fetchData = async () => {
             try {
-                const { data } = await axios.get('/api/occasions');
-                setOccasions(data.data);
-                // We no longer auto-select instantly so the user sees the grid first
+                const [occasionsRes, productsRes] = await Promise.all([
+                    axios.get('/api/occasions'),
+                    axios.get('/api/products')
+                ]);
+                setOccasions(occasionsRes.data.data);
+                setAllProducts(productsRes.data.data || []);
             } catch (error) {
-                toast.error("Failed to load occasions. Please try again later.");
+                toast.error("Failed to load data. Please try again later.");
             } finally {
                 setIsLoading(false);
             }
         };
 
-        fetchOccasions();
+        fetchData();
     }, []);
 
     // Reset ticks when changing occasions
@@ -304,6 +319,39 @@ const OccasionBuilder = () => {
                                 </div>
                             </div>
                         </div>
+
+                        {/* Suggested Products Section */}
+                        {(() => {
+                            const mappedCategory = OCCASION_TO_CATEGORY[selectedOccasion.occasion];
+                            const suggestedProducts = allProducts.filter(product => {
+                                if (!mappedCategory) return false;
+                                return Array.isArray(product.category)
+                                    ? product.category.includes(mappedCategory)
+                                    : product.category === mappedCategory;
+                            }).slice(0, 4); // Show up to 4 suggestions
+
+                            if (suggestedProducts.length === 0) return null;
+
+                            return (
+                                <div className="mt-20 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+                                    <div className="flex items-center gap-3 mb-8">
+                                        <div className="w-12 h-12 bg-rose-100 text-rose-500 rounded-2xl flex items-center justify-center shadow-sm">
+                                            <Sparkles size={24} />
+                                        </div>
+                                        <div>
+                                            <h2 className="text-3xl font-bold text-slate-900">Recommended Gifts</h2>
+                                            <p className="text-slate-500">Handpicked items perfect for a {selectedOccasion.occasion}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                        {suggestedProducts.map((product) => (
+                                            <ProductCard key={product._id} product={product} />
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })()}
                     </div>
                 )}
             </main>
