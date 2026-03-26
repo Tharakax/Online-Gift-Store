@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { AuthContext } from "../context/AuthContext";
+import { useContext } from "react";
 import Topbar from "../components/Topbar";
+import ProductCard from "../components/ProductCard";
+import { Sparkles, ArrowRight } from "lucide-react";
 import heroImg1 from "../assets/images.jpg";
 import heroImg2 from "../assets/pexels-pixabay-326612.jpg";
 import heroImg3 from "../assets/Sweet-Surprise-Gift-Quotes_480x480.webp";
@@ -43,7 +47,10 @@ const heroSlides = [
  */
 export default function HappyMoments() {
     const [products, setProducts] = useState([]);
+    const [personalizedProducts, setPersonalizedProducts] = useState([]);
+    const [userCategory, setUserCategory] = useState(null);
     const [slide, setSlide] = useState(0);
+    const { user } = useContext(AuthContext);
     const [animating, setAnimating] = useState(false);
     const [scrollY, setScrollY] = useState(0);
     const [visibleSections, setVisibleSections] = useState({});
@@ -53,7 +60,10 @@ export default function HappyMoments() {
         const fetchProducts = async () => {
             try {
                 const { data } = await axios.get('/api/products');
-                const fetchedProducts = (data?.data || []).slice(0, 6).map((item, index) => {
+                const allFetched = data?.data || [];
+                
+                // Featured products for the main grid
+                const featured = allFetched.slice(0, 6).map((item, index) => {
                     const colors = ["#fda4af", "#fcd34d", "#c4b5fd", "#6ee7b7", "#86efac"];
                     const emojis = ["🌹", "✨", "🎀", "☕", "🕯️", "🌿"];
                     const tags = ["Bestseller", "New", "Limited", "Popular", "Luxury", "Trending"];
@@ -67,14 +77,61 @@ export default function HappyMoments() {
                         color: colors[index % colors.length]
                     };
                 });
-                setProducts(fetchedProducts);
+                setProducts(featured);
+
+                // Personalized recommendations if user is logged in
+                if (user) {
+                    try {
+                        const config = {
+                            headers: { Authorization: `Bearer ${user.token}` }
+                        };
+                        const { data: ordersData } = await axios.get('/api/orders/myorders', config);
+                        const orders = ordersData?.data || [];
+
+                        if (orders.length > 0) {
+                            // Extract all categories from previous orders
+                            const categories = orders.flatMap(order => 
+                                (order.orderItems || []).flatMap(item => {
+                                    if (typeof item.category === 'string') {
+                                        return item.category.split(',').map(c => c.trim());
+                                    }
+                                    return Array.isArray(item.category) ? item.category : [item.category];
+                                })
+                            ).filter(Boolean);
+
+                            if (categories.length > 0) {
+                                // Find the most frequent category
+                                const catCount = categories.reduce((acc, cat) => {
+                                    acc[cat] = (acc[cat] || 0) + 1;
+                                    return acc;
+                                }, {});
+                                
+                                const favoriteCat = Object.keys(catCount).reduce((a, b) => 
+                                    catCount[a] > catCount[b] ? a : b
+                                );
+                                
+                                setUserCategory(favoriteCat);
+
+                                // Filter products by this favorite category
+                                const recommended = allFetched.filter(p => {
+                                    const cats = Array.isArray(p.category) ? p.category : [p.category];
+                                    return cats.includes(favoriteCat);
+                                }).slice(0, 4);
+
+                                setPersonalizedProducts(recommended);
+                            }
+                        }
+                    } catch (orderErr) {
+                        // Silently handle or use a dedicated logging service
+                    }
+                }
             } catch (err) {
-                console.error("Failed to fetch products:", err);
+                // Silently handle or use a dedicated logging service
             }
         };
 
         fetchProducts();
-    }, []);
+    }, [user]);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -106,7 +163,7 @@ export default function HappyMoments() {
         );
         Object.values(sectionRefs.current).forEach((el) => el && observer.observe(el));
         return () => observer.disconnect();
-    }, []);
+    }, [personalizedProducts]);
 
     const registerRef = (id) => (el) => {
         sectionRefs.current[id] = el;
@@ -599,6 +656,76 @@ export default function HappyMoments() {
                     ))}
                 </div>
             </section>
+
+            {/* ── PERSONALIZED RECOMMENDATIONS (AD) ── */}
+            {user && personalizedProducts.length > 0 && (
+                <section
+                    id="personalized"
+                    ref={registerRef("personalized")}
+                    style={{
+                        padding: "80px max(24px, calc(50% - 640px))",
+                        background: "linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%)",
+                        borderRadius: "40px",
+                        margin: "0 max(24px, calc(50% - 640px)) 100px",
+                        position: "relative",
+                        overflow: "hidden",
+                        color: "#1c1917",
+                        border: "1px solid #fecdd3"
+                    }}
+                >
+                    {/* Decorative Flare */}
+                    <div style={{
+                        position: "absolute", top: "-100px", right: "-100px",
+                        width: 400, height: 400, borderRadius: "50%",
+                        background: "radial-gradient(circle, rgba(225,29,72,0.08) 0%, transparent 70%)",
+                        pointerEvents: "none", zIndex: 1
+                    }} />
+
+                    <div className={`reveal ${visibleSections.personalized ? "visible" : ""}`} style={{ position: "relative", zIndex: 2 }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 48, flexWrap: "wrap", gap: 20 }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                                <div style={{
+                                    width: 56, height: 56, background: "white",
+                                    borderRadius: "20px", display: "flex", alignItems: "center",
+                                    justifyContent: "center", color: "#e11d48", border: "1px solid #fecdd3",
+                                    boxShadow: "0 4px 12px rgba(225,29,72,0.08)"
+                                }}>
+                                    <Sparkles size={28} />
+                                </div>
+                                <div>
+                                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                                        <span className="dm" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#e11d48" }}>
+                                            Based on your interest in {userCategory}
+                                        </span>
+                                    </div>
+                                    <h2 style={{ fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 800, letterSpacing: "-0.02em", color: "#1c1917" }}>
+                                        Personalized <span style={{ color: "#e11d48", fontStyle: "italic" }}>For You</span>
+                                    </h2>
+                                </div>
+                            </div>
+                            <Link to={`/store?category=${userCategory}`} className="dm" style={{
+                                color: "white", textDecoration: "none", fontWeight: 600,
+                                display: "flex", alignItems: "center", gap: 8, fontSize: 15,
+                                padding: "12px 24px", borderRadius: "100px", background: "#1c1917",
+                                border: "1px solid #1c1917", transition: "all 0.2s",
+                                boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
+                            }} onMouseOver={e => e.currentTarget.style.background = "#e11d48"}
+                               onMouseOut={e => e.currentTarget.style.background = "#1c1917"}>
+                                Explore More
+                                <ArrowRight size={18} />
+                            </Link>
+                        </div>
+
+                        <div className="products-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+                            {personalizedProducts.map((product) => (
+                                <div key={product._id}>
+                                    <ProductCard product={product} />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* ── SPLIT PROMO ── */}
             <section
