@@ -78,6 +78,14 @@ const orderSchema = new mongoose.Schema({
     deliveredAt: {
         type: Date
     },
+    isRefunded: {
+        type: Boolean,
+        required: true,
+        default: false
+    },
+    refundedAt: {
+        type: Date
+    },
     status: {
         type: String,
         required: true,

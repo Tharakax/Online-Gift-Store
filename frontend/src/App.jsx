@@ -12,6 +12,7 @@ import UserDashboard from './pages/UserDashboard';
 import UserProfile from './pages/user/UserProfile';
 import UserOrders from './pages/user/UserOrders';
 import UserPayments from './pages/user/UserPayments';
+import UserTransactions from './pages/user/UserTransactions';
 import Cart from './pages/Cart';
 import OccasionBuilder from './pages/OccasionBuilder';
 import OrderDetails from './pages/OrderDetails';
@@ -42,6 +43,7 @@ function App() {
               <Route index element={<UserProfile />} />
               <Route path="orders" element={<UserOrders />} />
               <Route path="payments" element={<UserPayments />} />
+              <Route path="transactions" element={<UserTransactions />} />
             </Route>
             {/* Public Store Routes */}
             <Route path="/" element={<Home />} />

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import Topbar from '../components/Topbar';
-import { User, CreditCard, Package, LogOut, ShoppingBag } from 'lucide-react';
+import { User, CreditCard, Package, LogOut, ShoppingBag, Receipt } from 'lucide-react';
 import { Outlet, NavLink, Link } from 'react-router-dom';
 
 /**
@@ -16,6 +16,7 @@ const UserDashboard = () => {
         { path: '/dashboard', label: 'Profile', icon: User, exact: true },
         { path: '/dashboard/orders', label: 'My Orders', icon: Package },
         { path: '/dashboard/payments', label: 'Payment Methods', icon: CreditCard },
+        { path: '/dashboard/transactions', label: 'Transactions', icon: Receipt },
         { path: '/store', label: 'Store', icon: ShoppingBag, isExternal: true },
     ];
 
