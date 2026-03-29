@@ -1,4 +1,5 @@
 const orderService = require('../services/orderService');
+const Notification = require('../models/notificationModel');
 
 // @desc    Create new order
 // @route   POST /api/orders
@@ -32,6 +33,13 @@ const addOrderItems = async (req, res) => {
         };
 
         const createdOrder = await orderService.createOrder(orderData);
+        
+        // Notification for successful order placement
+        await Notification.create({
+            user: req.user._id,
+            message: `Order placed successfully! [ID: ${createdOrder._id.toString().substring(0, 8)}]`,
+            orderId: createdOrder._id
+        });
 
         return res.status(201).json({
             success: true,
@@ -103,6 +111,14 @@ const updateOrderStatus = async (req, res) => {
         }
 
         const updatedOrder = await order.save();
+
+        // Notification for order status update
+        await Notification.create({
+            user: updatedOrder.user._id || updatedOrder.user,
+            message: `Your order status changed to: ${status}`,
+            orderId: updatedOrder._id
+        });
+
         res.status(200).json({
             success: true,
             data: updatedOrder
@@ -146,6 +162,13 @@ const cancelOrder = async (req, res) => {
         }
 
         const updatedOrder = await order.save();
+
+        // Notification for order cancellation
+        await Notification.create({
+            user: req.user._id,
+            message: `Order cancelled successfully. [ID: ${updatedOrder._id.toString().substring(0, 8)}]`,
+            orderId: updatedOrder._id
+        });
 
         res.status(200).json({
             success: true,

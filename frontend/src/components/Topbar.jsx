@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/HappyMomentsicon.png';
 import { AuthContext } from '../context/AuthContext';
 import { CartContext } from '../context/CartContext';
-import { LogOut } from 'lucide-react';
+import { LogOut, Bell } from 'lucide-react';
+import NotificationBell from './NotificationBell';
 
 /**
  * Topbar Component
@@ -89,6 +90,8 @@ const Topbar = () => {
                             }}>{cart.length}</span>
                         )}
                     </Link>
+
+                    {user && <NotificationBell />}
 
                     {user ? (
                         <div style={{ position: "relative" }}>
