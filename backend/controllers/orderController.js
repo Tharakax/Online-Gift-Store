@@ -155,10 +155,11 @@ const cancelOrder = async (req, res) => {
 
         order.status = 'Cancelled';
         
-        // If the order was already paid, mark it as refunded
+        // If the order was already paid, mark it as refunded and set the refund amount
         if (order.isPaid) {
             order.isRefunded = true;
             order.refundedAt = Date.now();
+            order.refundAmount = order.totalPrice;
         }
 
         const updatedOrder = await order.save();

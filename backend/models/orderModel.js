@@ -83,8 +83,10 @@ const orderSchema = new mongoose.Schema({
         required: true,
         default: false
     },
-    refundedAt: {
-        type: Date
+    refundAmount: {
+        type: Number,
+        required: true,
+        default: 0.0
     },
     status: {
         type: String,

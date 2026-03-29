@@ -119,15 +119,26 @@ const AdminPayments = () => {
                     <p className="text-slate-500 mt-1">Manage and track all financial transactions across the platform.</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 w-full md:w-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full md:w-auto">
                     <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
                         <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
                             <CreditCard size={20} />
                         </div>
                         <div>
-                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Received</p>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Net Received</p>
                             <p className="text-xl font-bold text-slate-900">
-                                Rs. {orders.reduce((sum, o) => sum + o.totalPrice, 0).toLocaleString()}
+                                Rs. {orders.reduce((sum, o) => sum + (o.totalPrice - (o.refundAmount || 0)), 0).toLocaleString()}
+                            </p>
+                        </div>
+                    </div>
+                    <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600">
+                            <ArrowUpRight size={20} className="rotate-180" />
+                        </div>
+                        <div>
+                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Refunded</p>
+                            <p className="text-xl font-bold text-slate-900">
+                                Rs. {orders.reduce((sum, o) => sum + (o.refundAmount || 0), 0).toLocaleString()}
                             </p>
                         </div>
                     </div>
@@ -184,6 +195,7 @@ const AdminPayments = () => {
                                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Method</th>
                                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Date</th>
                                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Amount</th>
+                                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Refunded</th>
                                 <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Action</th>
                             </tr>
                         </thead>
@@ -238,6 +250,15 @@ const AdminPayments = () => {
                                             <span className="text-lg font-bold text-slate-900">
                                                 Rs. {payment.totalPrice.toLocaleString()}
                                             </span>
+                                        </td>
+                                        <td className="px-6 py-5 text-center">
+                                            {payment.refundAmount > 0 ? (
+                                                <span className="px-3 py-1 bg-rose-50 text-rose-600 rounded-full text-xs font-bold">
+                                                    Rs. {payment.refundAmount.toLocaleString()}
+                                                </span>
+                                            ) : (
+                                                <span className="text-slate-300 text-xs">—</span>
+                                            )}
                                         </td>
                                         <td className="px-6 py-5 text-right">
                                             <button
@@ -297,8 +318,16 @@ const AdminPayments = () => {
                                 <h3 className="text-xs font-black text-slate-300 uppercase tracking-[0.2em] mb-4">Payment Summary</h3>
                                 <div className="space-y-2">
                                     <p className="text-slate-500 font-bold">Method: <span className="text-slate-800">{selectedOrder.paymentMethodType}</span></p>
-                                    <p className="text-slate-500 font-bold">Status: <span className="text-emerald-500">PAID</span></p>
-                                    <p className="text-4xl font-black text-slate-900 mt-4">Rs. {selectedOrder.totalPrice.toFixed(2)}</p>
+                                    <p className="text-slate-500 font-bold">Status: <span className={selectedOrder.refundAmount > 0 ? "text-rose-500" : "text-emerald-500"}>{selectedOrder.refundAmount > 0 ? "REFUNDED" : "PAID"}</span></p>
+                                    <div className="mt-4">
+                                        <p className={`text-4xl font-black ${selectedOrder.refundAmount > 0 ? "text-slate-400 line-through" : "text-slate-900"}`}>Rs. {selectedOrder.totalPrice.toFixed(2)}</p>
+                                        {selectedOrder.refundAmount > 0 && (
+                                            <div className="mt-2 text-rose-600">
+                                                <p className="text-sm font-bold uppercase tracking-widest">Refunded Amount</p>
+                                                <p className="text-2xl font-black">- Rs. {selectedOrder.refundAmount.toFixed(2)}</p>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         </div>
